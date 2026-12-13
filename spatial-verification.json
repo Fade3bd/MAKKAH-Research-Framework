@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "node_count": 62,
+  "registered_theorems": 46,
+  "edge_count": 81,
+  "edge_hash": "d00d9a0925dcdf096e4e8f7775f8b50c82ff81c868f2ea84d2aff930062da178",
+  "node_hash": "232d8ff63a246ab0f8e2d9245d0f5eb2435ac15b7151baa8971d3067182c8408",
+  "layout_invariance": true,
+  "extra_layout_seeds": 20,
+  "acyclic_local_graph": true,
+  "schematic_tubules": 20,
+  "scope": "Same local compiled dependency subgraph in two selected layouts; auxiliary paths collapsed and external dependencies omitted. Orbital layout is a drawing, not a dynamical orbit."
+}

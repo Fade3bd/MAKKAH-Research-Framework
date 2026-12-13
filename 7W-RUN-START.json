@@ -1,0 +1,22 @@
+{
+  "checkpoint_sha256": "8c759bf36bc71596f36e729e84e1265214a46a0dd424ef657f6d5f511963dc69",
+  "first_new_round": 4596,
+  "initial_round": 4595,
+  "launched_berlin": "2026-12-03T11:35:53.636239+01:00",
+  "launched_utc": "2026-12-03T10:35:53.636239+00:00",
+  "machine_architecture": "x86_64",
+  "python_version": "3.12.16",
+  "requested_new_unique_both": 1000000000000,
+  "runner_args": [
+    "light_run.py",
+    "--workers",
+    "7",
+    "--target-unique-both",
+    "6000869116000"
+  ],
+  "target_unique_both": 6000869116000,
+  "timezone": "Europe/Berlin",
+  "visible_logical_cpus": 9,
+  "waves_per_stage": 16,
+  "workers": 7
+}

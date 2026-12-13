@@ -1,0 +1,620 @@
+{
+  "toolchain": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "prior_register_sha256": "fea17b2c40477e6ef2832bf35504c84ee3b1e12010d07b7af4f8330cfcffc4e5",
+  "prior_checked_theorems": 84,
+  "checked_theorems": 60,
+  "passed": true,
+  "modules": [
+    {
+      "module": "AnalyticBridgeConditions",
+      "source": "LEAN/zero-followup-20261205/AnalyticBridgeConditions.lean",
+      "sha256": "529f308f5265b3fed187c41cae873d37777d60183cee1c0ff25fc0981243bd04",
+      "log": "RESULTS/lean-zero-followup-20261205/AnalyticBridgeConditions.log",
+      "olean_sha256": "dc12da9b1572478dcbec2479feff442871e73cd69c921d0fb48ccaaab0e02f9b",
+      "passed": true,
+      "exit_code": 0,
+      "theorems": [
+        {
+          "name": "Makkah.AnalyticBridgeConditions.zero_implies_zero_weight",
+          "line": 16,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.AnalyticBridgeConditions.reflected_modulus",
+          "line": 19,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.AnalyticBridgeConditions.right_weight_localizes_in_strip",
+          "line": 26,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.AnalyticBridgeConditions.decimal_xi_zero_iff_zeta",
+          "line": 38,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.AnalyticBridgeConditions.right_weight_condition_implies_zeta_localization",
+          "line": 50,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.AnalyticBridgeConditions.weight_div_norm_sq_is_log_derivative",
+          "line": 55,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.AnalyticBridgeConditions.reciprocal_has_positive_real_part",
+          "line": 60,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.AnalyticBridgeConditions.reflected_pair_positive",
+          "line": 65,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.AnalyticBridgeConditions.gaussian_control_entire",
+          "line": 75,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.AnalyticBridgeConditions.gaussian_control_even",
+          "line": 79,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.AnalyticBridgeConditions.gaussian_control_has_off_axis_zero",
+          "line": 82,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.AnalyticBridgeConditions.finite_abel_variation_bound",
+          "line": 94,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.AnalyticBridgeConditions.aligned_decimal_variation_bound",
+          "line": 108,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "module": "DriveChunkedRefinement",
+      "source": "LEAN/zero-followup-20261205/DriveChunkedRefinement.lean",
+      "sha256": "54fedae0aba551f4bf57250c246a0845da3177337feee97581438e30512155d5",
+      "log": "RESULTS/lean-zero-followup-20261205/DriveChunkedRefinement.log",
+      "olean_sha256": "efae6a900353a21dde7946d694c8cadf5e0f09a91b37e9767557efcf28c614a5",
+      "passed": true,
+      "exit_code": 0,
+      "theorems": [
+        {
+          "name": "Makkah.DriveChunkedRefinement.checked_chunks_append",
+          "line": 9,
+          "axioms": [
+            "propext"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.DriveChunkedRefinement.checked_chunk_chain_sound",
+          "line": 61,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "module": "DriveChunkWitnesses",
+      "source": "LEAN/zero-followup-20261205/DriveChunkWitnesses.lean",
+      "sha256": "67885db36b33526dee2c7366563ecae14277c232e6980d13bf532701cf0bac26",
+      "log": "RESULTS/lean-zero-followup-20261205/DriveChunkWitnesses.log",
+      "olean_sha256": "0786fd806a76ef8b54d22f6476adcaec80978caa10b4fb3b176fff34f9ac4148",
+      "passed": true,
+      "exit_code": 0,
+      "theorems": [
+        {
+          "name": "Makkah.DriveChunkWitnesses.archived_plan_1",
+          "line": 38,
+          "axioms": [],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.DriveChunkWitnesses.archived_plan_2",
+          "line": 66,
+          "axioms": [],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.DriveChunkWitnesses.archived_plan_3",
+          "line": 94,
+          "axioms": [],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.DriveChunkWitnesses.archived_plan_4",
+          "line": 122,
+          "axioms": [],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.DriveChunkWitnesses.archived_plan_5",
+          "line": 150,
+          "axioms": [],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.DriveChunkWitnesses.archived_plan_6",
+          "line": 178,
+          "axioms": [],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.DriveChunkWitnesses.archived_plan_7",
+          "line": 206,
+          "axioms": [],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.DriveChunkWitnesses.archived_plan_8",
+          "line": 234,
+          "axioms": [],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.DriveChunkWitnesses.small_archived_opening_only_carry",
+          "line": 238,
+          "axioms": [
+            "propext"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.DriveChunkWitnesses.small_archived_restart_carry",
+          "line": 241,
+          "axioms": [
+            "propext"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.DriveChunkWitnesses.rejects_reopen_across_turn",
+          "line": 244,
+          "axioms": [],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.DriveChunkWitnesses.rejects_unpaired_X",
+          "line": 247,
+          "axioms": [],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.DriveChunkWitnesses.rejects_nonzero_center",
+          "line": 249,
+          "axioms": [
+            "propext"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "module": "DriveTaggedPositions",
+      "source": "LEAN/zero-followup-20261205/DriveTaggedPositions.lean",
+      "sha256": "f3210e91c58f39c78fae6929afe8f7de4ba681dc5be5d814f17663eda5a1e6fa",
+      "log": "RESULTS/lean-zero-followup-20261205/DriveTaggedPositions.log",
+      "olean_sha256": "3255caac1067c0ea2622b7453b78894ccbd2a0d3ef18f10d7f33a7b5bdb2ba8f",
+      "passed": true,
+      "exit_code": 0,
+      "theorems": [
+        {
+          "name": "Makkah.DriveTaggedPositions.tagged_stream_reads_source_position",
+          "line": 8,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.DriveTaggedPositions.every_noncentral_position_read_once",
+          "line": 28,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "module": "DriveTraceRefinement",
+      "source": "LEAN/zero-followup-20261205/DriveTraceRefinement.lean",
+      "sha256": "d32f0b78cd2ed71c5c148014ce2eab14c8585ed35263038c24289be3e75ce115",
+      "log": "RESULTS/lean-zero-followup-20261205/DriveTraceRefinement.log",
+      "olean_sha256": "afdf2989be52810bccfa01751b36b9a22682aa76f7870a25214f422042518fec",
+      "passed": true,
+      "exit_code": 0,
+      "theorems": [
+        {
+          "name": "Makkah.DriveTraceRefinement.checked_trace_sound",
+          "line": 51,
+          "axioms": [
+            "propext"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.DriveTraceRefinement.run_has_checked_plan",
+          "line": 96,
+          "axioms": [
+            "propext"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.DriveTraceRefinement.checked_plan_iff_run",
+          "line": 110,
+          "axioms": [
+            "propext"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.DriveTraceRefinement.checked_part_sound",
+          "line": 123,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.DriveTraceRefinement.checked_plan_iff_mask_accepts",
+          "line": 153,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.DriveTraceRefinement.tagged_stream_length",
+          "line": 173,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "module": "SquareFreeCorrespondence",
+      "source": "LEAN/zero-followup-20261205/SquareFreeCorrespondence.lean",
+      "sha256": "dfd39bc7b38653d729a889a3dc2184fa50d90324fe43f2a40cbafbb64eaee53c",
+      "log": "RESULTS/lean-zero-followup-20261205/SquareFreeCorrespondence.log",
+      "olean_sha256": "5e0618b50deb4bcea52bd3316c100ec73c9cdd14a242ffccf26e38a80fc617ce",
+      "passed": true,
+      "exit_code": 0,
+      "theorems": [
+        {
+          "name": "Makkah.SquareFreeCorrespondence.top_pair_iff_complement",
+          "line": 16,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.SquareFreeCorrespondence.matrix_unit_reads_dual_coordinate",
+          "line": 41,
+          "axioms": [
+            "propext"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.SquareFreeCorrespondence.correspondence_matrix_expansion",
+          "line": 44,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.SquareFreeCorrespondence.degree_preserving_matrix_has_no_off_grade_effect",
+          "line": 52,
+          "axioms": [
+            "propext"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.SquareFreeCorrespondence.finite_coordinate_energy_detects_zero",
+          "line": 59,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.SquareFreeCorrespondence.finite_probes_and_coordinate_energy_agree",
+          "line": 69,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "module": "TransportCut",
+      "source": "LEAN/zero-followup-20261205/TransportCut.lean",
+      "sha256": "3dc2e93a1ed9b9c59edcb8f0d4d046eaf513bd90fdc9dab995df595ae6ad33c6",
+      "log": "RESULTS/lean-zero-followup-20261205/TransportCut.log",
+      "olean_sha256": "0fd8f7e1fa932855a1b63feeae24553060fedd11bdaa6d48d4ddfeba488e01dd",
+      "passed": true,
+      "exit_code": 0,
+      "theorems": [
+        {
+          "name": "Makkah.TransportCut.route_stays_in_closed_cut",
+          "line": 10,
+          "axioms": [],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.TransportCut.cut_obstructs_transfer",
+          "line": 17,
+          "axioms": [],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.TransportCut.reverse_route",
+          "line": 24,
+          "axioms": [],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.TransportCut.transfer_residual_formula",
+          "line": 33,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.TransportCut.full_transport_iff_all_balanced",
+          "line": 39,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.TransportCut.more_routes_reduce_residual",
+          "line": 45,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.TransportCut.no_cut_capacity_cannot_clear_balance",
+          "line": 51,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "module": "WeightedCenter",
+      "source": "LEAN/zero-followup-20261205/WeightedCenter.lean",
+      "sha256": "cdc5534727aafa8598d6cffee9f4a3173be292d78dc004ada5010c7312993b85",
+      "log": "RESULTS/lean-zero-followup-20261205/WeightedCenter.log",
+      "olean_sha256": "29433773c054513176e41b1aa2f4deebc0b52aa2074a8d9fcf78053377351c85",
+      "passed": true,
+      "exit_code": 0,
+      "theorems": [
+        {
+          "name": "Makkah.WeightedCenter.moment_formula",
+          "line": 21,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.WeightedCenter.recenter_signed_moment",
+          "line": 25,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.WeightedCenter.translation_preserves_moment",
+          "line": 30,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.WeightedCenter.nonzero_total_has_unique_center",
+          "line": 37,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.WeightedCenter.zero_total_moment_independent",
+          "line": 49,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.WeightedCenter.minimum_on_nonempty_candidates",
+          "line": 53,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.WeightedCenter.zero_sum_and_moment_allow_residuals",
+          "line": 58,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.WeightedCenter.reflected_coordinate",
+          "line": 66,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.WeightedCenter.any_even_slot_dist_at_least",
+          "line": 72,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.WeightedCenter.even_middle_attains_distance",
+          "line": 88,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        },
+        {
+          "name": "Makkah.WeightedCenter.odd_middle_attains_half",
+          "line": 98,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "accepted": true
+        }
+      ]
+    }
+  ]
+}

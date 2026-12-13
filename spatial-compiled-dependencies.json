@@ -1,0 +1,1412 @@
+{
+  "scope": "Direct type/value references among local followup constants; external library dependencies omitted",
+  "nodes": [
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.all_pair_counts_balance",
+      "registered": true
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.all_pair_counts_record_size",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.all_pair_counts_record_size._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.defect",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.defect._closed_1._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.defect._cstage1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.defect._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.defect.eq_1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.ideal_pair_angular_defect_balances",
+      "registered": true
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.observation_does_not_determine_ring_record",
+      "registered": true
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.one_pair_balances",
+      "registered": true
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs._closed_1._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs._closed_2._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs._cstage1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs._sunfold",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs._unsafe_rec",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs.eq_1",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs.eq_2",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs.match_1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs.match_1._cstage1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.pentagon_heptagon_count_condition",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.pentagon_heptagon_count_condition._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.six_pairs_nonempty_and_balanced",
+      "registered": true
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.total_append",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.total_append._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect._closed_1._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect._cstage1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect._sunfold",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect._unsafe_rec",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect.eq_1",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect.eq_2",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect.match_1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect.match_1._cstage1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.EquivariantHodge.commuting_operator_preserves_kernel",
+      "registered": true
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.EquivariantHodge.equivariant_map_preserves_boundaries",
+      "registered": true
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.EquivariantHodge.equivariant_map_preserves_cycles",
+      "registered": true
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.add_balance_keeps_net",
+      "registered": true
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.add_balance_records_extra_inventory",
+      "registered": true
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.balanced",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.balanced_identity_retains_n",
+      "registered": true
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.balanced_inventory",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.balanced_inventory._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.balanced_net_zero",
+      "registered": true
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.balanced._cstage1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.balanced._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.balanced.eq_1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.balances_distinct_iff",
+      "registered": true
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.billion_balance",
+      "registered": true
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.billion_decimal_remainder_keeps_carry",
+      "registered": true
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.equal_positive_quantities_add",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.equal_positive_quantities_add._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.inventory",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.inventory._cstage1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.inventory._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.inventory.eq_1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.merge",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.merge_preserves_inventory_sum",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.merge_preserves_inventory_sum._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.merge_preserves_net_sum",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.merge_preserves_net_sum._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.merge._cstage1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.merge._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.merge.eq_1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.net",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.net_not_injective",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.net_not_injective._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.net._cstage1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.net._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.net.eq_1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.nonempty_balance",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.nonempty_balance._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.opening",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.opening_accumulator_bounds",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.opening_accumulator_bounds._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.opening_decimal_complement",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.opening_decimal_complement._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.opening_stored_unit",
+      "registered": true
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.opening._closed_1._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.opening._closed_2._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.opening._cstage1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.opening._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.opening.eq_1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.opposite_signed_quantity_cancels",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.opposite_signed_quantity_cancels._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.swap",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.swap_preserves_inventory",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.swap_preserves_inventory._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.swap_reverses_net",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.swap_reverses_net._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.swap_twice",
+      "registered": true
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.swap._cstage1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.swap._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.swap.eq_1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.zero_net_iff_equal",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SplitZero.zero_net_iff_equal._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.common_half_turn",
+      "registered": true
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.common_half_turn_is_180_degrees",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.common_half_turn._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.four_phase_turns_return",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.four_phase_turns_return._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.fourthTurn",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.fourthTurn._closed_1._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.fourthTurn._cstage1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.fourthTurn._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.fourthTurn.eq_1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_is_six_on_witness",
+      "registered": true
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_preserves_metric",
+      "registered": true
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_six_times",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_six_times._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_six_times._proof_2",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_thrice",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_thrice._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_thrice._proof_2",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.J",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.J._cstage1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.J._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.J.eq_1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.metric",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.metric._cstage1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.metric._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.metric.eq_1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.neg",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.neg._cstage1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.neg._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.neg.eq_1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.phase_step_composition",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.phase_step_composition._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.phase_turns_commute",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.phase_turns_commute._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.phaseStep",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.phaseStep._closed_1._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.phaseStep._cstage1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.phaseStep._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.phaseStep.eq_1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_fourth",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_fourth._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_fourth._proof_2",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_sixth_is_negative",
+      "registered": true
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_squared",
+      "registered": true
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.R",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.R._cstage1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.R._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.R.eq_1",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.same_quarter_turn_has_six_period_only_at_zero",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.same_quarter_turn_has_six_period_only_at_zero._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.same_quarter_turn_has_six_period_only_at_zero._proof_2",
+      "registered": false
+    },
+    {
+      "kind": "theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.six_phase_turns_return",
+      "registered": true
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.six_phase_turns_return._proof_1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.sixthTurn",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.sixthTurn._closed_1._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.sixthTurn._cstage1",
+      "registered": false
+    },
+    {
+      "kind": "definition",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.sixthTurn._cstage2",
+      "registered": false
+    },
+    {
+      "kind": "auxiliary_theorem",
+      "id": "Makkah.CompleteOneFollowup.SymmetrySix.sixthTurn.eq_1",
+      "registered": false
+    }
+  ],
+  "edges": [
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.all_pair_counts_balance"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.all_pair_counts_balance"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.all_pair_counts_record_size._proof_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.all_pair_counts_record_size._proof_1",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.all_pair_counts_record_size"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.all_pair_counts_record_size"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.defect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.defect.eq_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.defect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.ideal_pair_angular_defect_balances"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.observation_does_not_determine_ring_record"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.observation_does_not_determine_ring_record"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.defect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.one_pair_balances"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs._cstage1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs._cstage2"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs._sunfold"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs.match_1",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs._sunfold"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs.match_1",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs._unsafe_rec"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs.eq_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs.eq_2"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs.match_1",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.defect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.pentagon_heptagon_count_condition"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.pentagon_heptagon_count_condition._proof_1",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.pentagon_heptagon_count_condition"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.pairs",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.six_pairs_nonempty_and_balanced"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.six_pairs_nonempty_and_balanced"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.defect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.total_append._proof_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.total_append._proof_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.defect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.total_append"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.total_append._proof_1",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.total_append"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.total_append"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.defect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect._cstage1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect._cstage1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.defect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect._cstage2"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect._cstage2"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.defect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect._sunfold"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect._sunfold"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect.match_1",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect._sunfold"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.defect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect._unsafe_rec"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect.match_1",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect._unsafe_rec"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect.eq_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.defect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect.eq_2"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect.eq_2"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.defect",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect.match_1",
+      "source": "Makkah.CompleteOneFollowup.BalancedRingDefects.totalDefect"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.EquivariantHodge.equivariant_map_preserves_cycles",
+      "source": "Makkah.CompleteOneFollowup.EquivariantHodge.commuting_operator_preserves_kernel"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.balanced",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.add_balance_keeps_net"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.balanced_net_zero",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.add_balance_keeps_net"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.merge",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.add_balance_keeps_net"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.merge_preserves_net_sum",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.add_balance_keeps_net"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.net",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.add_balance_keeps_net"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.balanced",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.add_balance_records_extra_inventory"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.balanced_inventory",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.add_balance_records_extra_inventory"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.inventory",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.add_balance_records_extra_inventory"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.merge",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.add_balance_records_extra_inventory"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.merge_preserves_inventory_sum",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.add_balance_records_extra_inventory"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.balanced",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.balanced_identity_retains_n"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.balanced",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.balanced_inventory"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.balanced_inventory._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.balanced_inventory"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.inventory",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.balanced_inventory"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.balanced",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.balanced_net_zero"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.net",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.balanced_net_zero"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.balanced",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.balanced.eq_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.balanced",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.balances_distinct_iff"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.balanced",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.billion_balance"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.inventory",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.billion_balance"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.net",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.billion_balance"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.equal_positive_quantities_add._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.equal_positive_quantities_add"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.inventory",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.inventory.eq_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.inventory",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.merge_preserves_inventory_sum"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.merge",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.merge_preserves_inventory_sum"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.merge_preserves_inventory_sum._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.merge_preserves_inventory_sum"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.merge",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.merge_preserves_net_sum"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.merge_preserves_net_sum._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.merge_preserves_net_sum"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.net",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.merge_preserves_net_sum"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.merge",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.merge.eq_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.net",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.net_not_injective"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.net_not_injective._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.net_not_injective"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.net",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.net.eq_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.balanced",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.nonempty_balance"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.balanced_inventory",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.nonempty_balance"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.balanced_net_zero",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.nonempty_balance"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.inventory",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.nonempty_balance"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.net",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.nonempty_balance"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.nonempty_balance._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.nonempty_balance"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.opening",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.opening_accumulator_bounds"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.opening_accumulator_bounds._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.opening_accumulator_bounds"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.opening",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.opening_decimal_complement"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.opening_decimal_complement._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.opening_decimal_complement"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.opening",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.opening_stored_unit"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.opening",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.opening.eq_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.opposite_signed_quantity_cancels._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.opposite_signed_quantity_cancels"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.inventory",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.swap_preserves_inventory"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.swap",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.swap_preserves_inventory"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.swap_preserves_inventory._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.swap_preserves_inventory"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.net",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.swap_reverses_net"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.swap",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.swap_reverses_net"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.swap_reverses_net._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.swap_reverses_net"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.swap",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.swap_twice"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.swap",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.swap.eq_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.net",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.zero_net_iff_equal"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SplitZero.zero_net_iff_equal._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SplitZero.zero_net_iff_equal"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.common_half_turn._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.common_half_turn"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.fourthTurn",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.common_half_turn"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.sixthTurn",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.common_half_turn"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.four_phase_turns_return._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.four_phase_turns_return"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.fourthTurn",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.four_phase_turns_return"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.phaseStep",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.fourthTurn._cstage1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.phaseStep",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.fourthTurn._cstage2"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.fourthTurn",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.fourthTurn.eq_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.phaseStep",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.fourthTurn.eq_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.phaseStep",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.fourthTurn"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.R",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_is_six_on_witness"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.metric",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_preserves_metric"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.R",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_preserves_metric"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_six_times._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_six_times"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_six_times._proof_2",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_six_times"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_thrice",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_six_times"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.neg",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_six_times"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.R",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_six_times"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_thrice._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_thrice"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_thrice._proof_2",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_thrice"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.neg",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_thrice"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.R",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.hex_rotation_thrice"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.J",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.J.eq_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.metric",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.metric.eq_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.neg",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.neg.eq_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.phase_step_composition._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.phase_step_composition"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.phaseStep",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.phase_step_composition"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.fourthTurn",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.phase_turns_commute"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.phase_turns_commute._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.phase_turns_commute"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.sixthTurn",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.phase_turns_commute"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.phaseStep",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.phaseStep.eq_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.J",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_fourth"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.neg",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_fourth"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_fourth._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_fourth"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_fourth._proof_2",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_fourth"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_squared",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_fourth"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.J",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_sixth_is_negative"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.neg",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_sixth_is_negative"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_fourth",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_sixth_is_negative"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_squared",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_sixth_is_negative"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.J",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_squared"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.neg",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_squared"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.R",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.R.eq_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.J",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.same_quarter_turn_has_six_period_only_at_zero"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.neg",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.same_quarter_turn_has_six_period_only_at_zero"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.quarter_turn_sixth_is_negative",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.same_quarter_turn_has_six_period_only_at_zero"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.same_quarter_turn_has_six_period_only_at_zero._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.same_quarter_turn_has_six_period_only_at_zero"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.same_quarter_turn_has_six_period_only_at_zero._proof_2",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.same_quarter_turn_has_six_period_only_at_zero"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.six_phase_turns_return._proof_1",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.six_phase_turns_return"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.sixthTurn",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.six_phase_turns_return"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.phaseStep",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.sixthTurn._cstage1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.phaseStep",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.sixthTurn._cstage2"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.phaseStep",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.sixthTurn.eq_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.sixthTurn",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.sixthTurn.eq_1"
+    },
+    {
+      "target": "Makkah.CompleteOneFollowup.SymmetrySix.phaseStep",
+      "source": "Makkah.CompleteOneFollowup.SymmetrySix.sixthTurn"
+    }
+  ],
+  "provenance": {
+    "extractor": "LEAN/visual-comparison/ExtractDependencies.lean",
+    "sha256": "35b5f5a75836f10c432d02d28a057f7f8d229a524d1884efc3151d39d14bb6b5",
+    "toolchain": "leanprover/lean4:v4.19.0",
+    "source_report": "REPORTS/COMPLETE-ONE-SPLIT-ZERO-UPDATE-20261127.json",
+    "source_report_sha256": "61dfe3c2cb0e9859b6b7898f02e93712a14bff1947ac152bf26ea16a4c8880b0",
+    "kind": "Compiled local dependency subgraph, not the circulated RH graph"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-12",
+  "originalChapters": 22,
+  "newChapters": 11,
+  "programmes": 14,
+  "renderCases": 1062,
+  "problems": [],
+  "august": {
+    "chains": 10,
+    "positions": 5000,
+    "structuralCenters": 500,
+    "directMean": 251.2,
+    "serpentineMean": 138.2,
+    "eggClosures": 6,
+    "pairs": 50
+  },
+  "programmesValid": true,
+  "scope": "JS rendering and original August data replay; not Lean recompilation or biological experiment",
+  "browser": {
+    "method": "Chromium inline test harness; local URL navigation blocked by policy",
+    "programmesMounted": 14,
+    "englishDefault": true,
+    "arabicRTL": true,
+    "chain10Selection": true,
+    "mobileViewportWidth": 390,
+    "mobileDocumentWidth": 390,
+    "pageErrors": 0,
+    "externalLinkNavigationTested": false
+  }
+}

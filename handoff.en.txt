@@ -1,0 +1,17 @@
+# MAKKAH 0.0 research handoff follow-up
+
+The supplied ZIP passed all 41 SHA-256 manifest checks and CRC verification of its nine inner archives. Package 09 passed 34 manifest checks. Its six source inventory entries matched the supplied bytes. The local replay matched all twelve generated outputs, including decompressed witness records. The supplied triangle trace schema was checked as archived metadata. The 09 fusion accounting distinguishes 20,404 actual oracle calls from the 23,284 calls assigned across layouts by the descriptive tally. [Replay audit](replay-audit.json)
+
+The 192 archived digital-record runs and their factorial aggregates reproduced exactly. All 16 dimensionless wave cases reproduced within an absolute difference of (3	imes10^{-16}). [Replay audit](replay-audit.json)
+
+Lean 4.19.0 accepted four declarations in `UncapacitatedTransport`. For a finite set of identities, a target assignment is achievable exactly when every identity has a path from its source to its destination. Moves advance one identity along one edge and allow multiple identities at a vertex. For undirected graphs this is the connected-component criterion for labelled targets. [Lean receipt](lean/transport-register.json)
+
+Lean accepted the six Candidate09 statements in the archived file and in the reduced-import edition `Merger09Laws`. The combined register counts their names once. It currently has 545 distinct qualified names, including the four Lean fixtures matching the archived Drive plans. The ordered Dirichlet limit's identification with the analytic continuation awaits a successful check. [Candidate09 receipt](lean/candidate09-register.json) · [Reconciled register](lean-reconciled-register.json)
+
+The new coupling experiment feeds sampled wave intensity into the record transport rule. Changing the phase changed the final free-record placement under the same schedule for all twelve seeds. Running with the mirrored phase, initial placement, schedule and tie direction recovered the exact mirrored identity ledger in all twelve cases. Sampling on 2,048, 4,096 and 8,192 FFT points produced identical quantized inputs. This test concerns dimensionless wave propagation and a discrete record model. [Coupling results](wave-record-coupling.json)
+
+Triangle round 03 reproduced all five generated outputs. Round 06 was recovered from `MAKKA128/0.0`. Its 14 member hashes passed and its manifest matched the source fingerprint recorded by round 07. The round 07 rerun and reverse audit matched all six outputs. The original 11C engine also matched the byte fingerprint recorded by package 09. Under that frozen engine, substituting each digit from one through nine at a fixed valid zero centre made the trial ineligible in both solver and oracle. [Round 03](triangle-03-audit.json) · [Round 07](triangle-07-audit.json) · [Centre control](center-value-control.json)
+
+Replay directories keep archived inputs separate from new outputs. The historical fleet coverage and resume point belong to the existing fleet audit. The wave and triangle results carry no additional fleet coverage.
+
+Triangle round 08 ran to completion on retry and matched all five outputs, including 900 random witness rows, the adversarial cases and the short subunits. [Round 08 audit](triangle-08-audit.json)

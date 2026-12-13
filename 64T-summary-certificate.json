@@ -1,0 +1,223 @@
+{
+  "schema": "MAKKAH-64T-summary-certificate-v1",
+  "date": "2026-11-27",
+  "mode": "independent_closed_blocks",
+  "archive": "ORIGINALS/round4/trillion-64t/MAKKAH-ROUND-11-64T-REVERSE-20261126.zip",
+  "archive_sha256": "6d98229f60024f6bc5b902bb8632a87a80a0d39d52d9a03d2af7f857539a4427",
+  "source_ledger_sha256": "86483bd9225d911250500957035e11005dc3ba3361a4f1877d5be98d6df82109",
+  "root": "stage-6",
+  "nodes": [
+    {
+      "id": "stage-0",
+      "kind": "source_schedule",
+      "blocks": 102,
+      "source": "ORIGINALS/round4/trillion-64t/archive/source06/blocks.csv",
+      "scenario": "exact_trillion_102",
+      "totals": {
+        "round": 0,
+        "copies": "1",
+        "blocks": "102",
+        "A": "0",
+        "C": "0",
+        "N": "1000000000000",
+        "input_digit_weight": "4499565338480",
+        "plus": "2249782668118",
+        "minus": "2249782670351",
+        "complement": "2029",
+        "settlement_plus": "204",
+        "settlement_minus": "0",
+        "matched": "2249782670351",
+        "zero_arrivals": "305",
+        "cells": "999999999898",
+        "carry_created": "204"
+      }
+    },
+    {
+      "id": "stage-1",
+      "kind": "duplicate_disjoint",
+      "left": {
+        "source": "stage-0",
+        "instance_namespace": "left"
+      },
+      "right": {
+        "source": "stage-0",
+        "instance_namespace": "right"
+      },
+      "totals": {
+        "round": 1,
+        "copies": "2",
+        "blocks": "204",
+        "A": "0",
+        "C": "0",
+        "N": "2000000000000",
+        "input_digit_weight": "8999130676960",
+        "plus": "4499565336236",
+        "minus": "4499565340702",
+        "complement": "4058",
+        "settlement_plus": "408",
+        "settlement_minus": "0",
+        "matched": "4499565340702",
+        "zero_arrivals": "610",
+        "cells": "1999999999796",
+        "carry_created": "408"
+      }
+    },
+    {
+      "id": "stage-2",
+      "kind": "duplicate_disjoint",
+      "left": {
+        "source": "stage-1",
+        "instance_namespace": "left"
+      },
+      "right": {
+        "source": "stage-1",
+        "instance_namespace": "right"
+      },
+      "totals": {
+        "round": 2,
+        "copies": "4",
+        "blocks": "408",
+        "A": "0",
+        "C": "0",
+        "N": "4000000000000",
+        "input_digit_weight": "17998261353920",
+        "plus": "8999130672472",
+        "minus": "8999130681404",
+        "complement": "8116",
+        "settlement_plus": "816",
+        "settlement_minus": "0",
+        "matched": "8999130681404",
+        "zero_arrivals": "1220",
+        "cells": "3999999999592",
+        "carry_created": "816"
+      }
+    },
+    {
+      "id": "stage-3",
+      "kind": "duplicate_disjoint",
+      "left": {
+        "source": "stage-2",
+        "instance_namespace": "left"
+      },
+      "right": {
+        "source": "stage-2",
+        "instance_namespace": "right"
+      },
+      "totals": {
+        "round": 3,
+        "copies": "8",
+        "blocks": "816",
+        "A": "0",
+        "C": "0",
+        "N": "8000000000000",
+        "input_digit_weight": "35996522707840",
+        "plus": "17998261344944",
+        "minus": "17998261362808",
+        "complement": "16232",
+        "settlement_plus": "1632",
+        "settlement_minus": "0",
+        "matched": "17998261362808",
+        "zero_arrivals": "2440",
+        "cells": "7999999999184",
+        "carry_created": "1632"
+      }
+    },
+    {
+      "id": "stage-4",
+      "kind": "duplicate_disjoint",
+      "left": {
+        "source": "stage-3",
+        "instance_namespace": "left"
+      },
+      "right": {
+        "source": "stage-3",
+        "instance_namespace": "right"
+      },
+      "totals": {
+        "round": 4,
+        "copies": "16",
+        "blocks": "1632",
+        "A": "0",
+        "C": "0",
+        "N": "16000000000000",
+        "input_digit_weight": "71993045415680",
+        "plus": "35996522689888",
+        "minus": "35996522725616",
+        "complement": "32464",
+        "settlement_plus": "3264",
+        "settlement_minus": "0",
+        "matched": "35996522725616",
+        "zero_arrivals": "4880",
+        "cells": "15999999998368",
+        "carry_created": "3264"
+      }
+    },
+    {
+      "id": "stage-5",
+      "kind": "duplicate_disjoint",
+      "left": {
+        "source": "stage-4",
+        "instance_namespace": "left"
+      },
+      "right": {
+        "source": "stage-4",
+        "instance_namespace": "right"
+      },
+      "totals": {
+        "round": 5,
+        "copies": "32",
+        "blocks": "3264",
+        "A": "0",
+        "C": "0",
+        "N": "32000000000000",
+        "input_digit_weight": "143986090831360",
+        "plus": "71993045379776",
+        "minus": "71993045451232",
+        "complement": "64928",
+        "settlement_plus": "6528",
+        "settlement_minus": "0",
+        "matched": "71993045451232",
+        "zero_arrivals": "9760",
+        "cells": "31999999996736",
+        "carry_created": "6528"
+      }
+    },
+    {
+      "id": "stage-6",
+      "kind": "duplicate_disjoint",
+      "left": {
+        "source": "stage-5",
+        "instance_namespace": "left"
+      },
+      "right": {
+        "source": "stage-5",
+        "instance_namespace": "right"
+      },
+      "totals": {
+        "round": 6,
+        "copies": "64",
+        "blocks": "6528",
+        "A": "0",
+        "C": "0",
+        "N": "64000000000000",
+        "input_digit_weight": "287972181662720",
+        "plus": "143986090759552",
+        "minus": "143986090902464",
+        "complement": "129856",
+        "settlement_plus": "13056",
+        "settlement_minus": "0",
+        "matched": "143986090902464",
+        "zero_arrivals": "19520",
+        "cells": "63999999993472",
+        "carry_created": "13056"
+      }
+    }
+  ],
+  "kernel_scope": "Tree interpretation uses new local-state slots, never a second use of consumed cells; local-path validity remains conditional",
+  "external_leaf_replay": {
+    "report": "RESULTS/round2/replays-linux.json",
+    "log": "RESULTS/round2/replays/reverse11/reverse11-linux.log",
+    "selected_outputs_reverified_by_hash": true
+  },
+  "current_tests": "RESULTS/round4/composition/verification.json"
+}

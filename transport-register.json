@@ -1,0 +1,47 @@
+{
+  "module": "UncapacitatedTransport",
+  "source": "LEAN/merger-09-20261205/UncapacitatedTransport.lean",
+  "sha256": "323e1e827e03c0e328bdef5aa417afbfd4923bbf2fa3ebb4a3e367e4f10d9395",
+  "log": "RESULTS/handoff-resume-20261205/lean/UncapacitatedTransport.log",
+  "olean_sha256": "a44034a9f1d21452a14bf76e4feba78f83847cd74fbef98b6047403c3dd04d3f",
+  "passed": true,
+  "exit_code": 0,
+  "theorems": [
+    {
+      "name": "Makkah.UncapacitatedTransport.identity_reachable",
+      "line": 18,
+      "axioms": [],
+      "accepted": true
+    },
+    {
+      "name": "Makkah.UncapacitatedTransport.move_one_along_path",
+      "line": 29,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "accepted": true
+    },
+    {
+      "name": "Makkah.UncapacitatedTransport.realize_finite_targets",
+      "line": 42,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "accepted": true
+    },
+    {
+      "name": "Makkah.UncapacitatedTransport.finite_transport_iff",
+      "line": 60,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "accepted": true
+    }
+  ]
+}

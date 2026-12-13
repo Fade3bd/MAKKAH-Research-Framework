@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090f13">
+  <meta name="description" content="The Makkah Hypothesis — interactive research cinema, digital clusters, decimal centers, original August tests and Lean records. English and Arabic.">
+  <title>The Makkah Hypothesis · Research cinema | MAKKAH</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="chapters.js"></script>
+  <script defer src="proof-reels.js"></script>
+  <script defer src="spatial-graph.js"></script>
+  <script defer src="fleet-ledger.js"></script>
+  <script defer src="fleet-cinema.js"></script>
+  <script defer src="august-sequences.js"></script>
+  <script defer src="expansion-chapters.js"></script>
+  <script defer src="programmes.js"></script>
+  <script defer src="live-witnesses.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="cinema-player.js"></script>
+  <script defer src="scenes.js"></script>
+  <script defer src="research.js"></script>
+  <script defer src="math.js"></script>
+  <script defer src="proof-scenes.js"></script>
+  <script defer src="spatial-scenes.js"></script>
+  <script defer src="cinema-sky.js"></script>
+  <script defer src="fleet-art.js"></script>
+  <script defer src="cosmic-blocks.js"></script>
+  <script defer src="cosmic-engines.js"></script>
+  <script defer src="live-engines.js"></script>
+  <script defer src="expansion-engines.js"></script>
+  <link rel="stylesheet" href="expansion.css">
+</head>
+<body>
+  <a class="skip" href="#origins-cinema" data-ar="انتقل إلى العرض" data-en="Skip to cinema">انتقل إلى العرض</a>
+  <main class="wrap cinema-page">
+    <header class="cinema-top"><strong dir="ltr">MAKKAH</strong><div class="top-controls"><button class="outline" id="sequence" type="button" aria-pressed="false"></button><button class="outline" type="button" id="language" lang="en" aria-label="Switch to English">EN</button></div></header>
+    <section class="origin-hero"><div class="origin-copy"><p class="origin-kicker" data-ar="2020 — 2026 · مختبر تفاعلي" data-en="2020 — 2026 · INTERACTIVE RESEARCH LAB">2020 — 2026 · INTERACTIVE RESEARCH LAB</p><h1 data-ar="فرضية مكة" data-en="The Makkah Hypothesis">The Makkah Hypothesis</h1><p class="origin-lead" data-ar="من الخانة إلى العنقود: المراكز والحمل والإغلاق والتركيب" data-en="From digit to cluster: centers, carry, closure and composition">From digit to cluster: centers, carry, closure and composition</p><div class="origin-links"><a href="#origins-cinema" data-ar="ابدأ الرحلة" data-en="Start the journey">Start the journey</a><a href="#proof-library" data-ar="مكتبة البراهين" data-en="Proof library">Proof library</a><a href="#expansion-sources" onclick="document.getElementById('expansion-sources').open=true" data-ar="سجل المصادر" data-en="Source register">Source register</a></div></div><div class="origin-art" aria-hidden="true"><span>1</span><i></i><i></i><i></i><b>0</b><b>0</b><b>0</b></div></section><div id="programmes"></div><details id="expansion-sources" class="panel source-dossier"><summary data-ar="سجل التوسعة · 12 ديسمبر" data-en="Expansion source register · 12 December">Expansion source register · 12 December</summary><p data-ar="أصل 2020 رواية الباحث الموثقة لاحقًا. مشاهد أغسطس مستخرجة من سجلات الاختبارات الأصلية. المشاهد الذرية والدماغية والجنينية والكونية نماذج رقمية توضيحية جديدة، وليست قياسات فيزيائية أو بيولوجية. لم تتغير براهين Lean الأصلية." data-en="The 2020 origin is the researcher's retrospective account. August scenes use original test records. Atomic, neural, embryonic and cosmic scenes are new numerical illustrations, not physical or biological measurements. Original Lean sources are unchanged.">The 2020 origin is the researcher's retrospective account. August scenes use original test records. Atomic, neural, embryonic and cosmic scenes are new numerical illustrations, not physical or biological measurements. Original Lean sources are unchanged.</p><div class="section-actions"><a href="august-core-10.txt" data-ar="النواة 01–10" data-en="August core 01–10">August core 01–10</a><a href="august-pass1-3.txt" data-ar="سجل أغسطس PASS 1–3" data-en="August PASS 1–3">August PASS 1–3</a><a href="complete-one.ar.txt" data-ar="سجل الواحد الكامل" data-en="Complete One history">Complete One history</a><a href="fleet-20261205.ar.txt" data-ar="تدقيق حركة المركز" data-en="Center-move audit">Center-move audit</a><a href="expansion-tests.json" data-ar="اختبارات التوسعة" data-en="Expansion tests">Expansion tests</a></div></details>
+
+    <template id="cinema-template">
+      <div class="layout">
+        <aside class="chapters panel" aria-labelledby="chapters-heading">
+          <h3 data-control="chapters-heading" data-ar="الفصول" data-en="Chapters">الفصول</h3>
+          <div data-control="chapters" class="chapters-list"></div>
+          <div class="cinema-context"><p class="side-intro" data-control="sceneSub"></p><div class="captionBox"><div class="formula" data-control="formula" dir="ltr"></div><div class="subcap" data-control="caption"></div><dl class="scene-metrics" data-control="sceneMetrics" hidden></dl></div><div class="sourcebar"><div><span data-ar="مرجع المشهد في السجل" data-en="Archived declaration">مرجع المشهد في السجل</span><div class="src" dir="ltr" data-control="sourceName"></div></div><button data-control="proofBtn" type="button" class="outline" data-ar="افتح البرهان" data-en="Open proof">افتح البرهان</button></div>            <div class="graph-tools" data-control="graphTools" hidden>
+              <label><span data-ar="أبرز تصريحاً" data-en="Highlight a declaration">أبرز تصريحاً</span><select data-control="focus"></select></label>
+              <div class="graph-key" aria-hidden="true"><span><i class="graph-dot"></i><span data-ar="قضية مسجّلة" data-en="Registered theorem">قضية مسجّلة</span></span><span><i class="graph-diamond"></i><span data-ar="تصريح آخر" data-en="Other declaration">تصريح آخر</span></span></div>
+              <p class="graph-focus-name" data-control="focusName" dir="ltr" hidden></p>
+            </div>
+<div class="side-actions" data-control="relatedLinks" hidden></div></div>
+        </aside>
+        <section class="player panel" data-control="player" tabindex="0" aria-labelledby="sceneTitle">
+          <div class="sceneHead"><div><h3 data-control="sceneTitle"></h3></div><span class="pill" data-control="sceneTag"></span></div>
+          <div class="stage" data-control="stage">
+            <canvas class="cinema-sky" data-control="sky" aria-hidden="true"></canvas>
+            <svg viewBox="0 0 800 440" role="img" aria-labelledby="sceneTitle caption" data-control="viz"></svg>
+            <span class="sceneNo" data-control="sceneNo" dir="ltr"></span>
+          </div>
+          
+          <div class="transport">
+            <div class="variant-control" data-control="variantWrap" hidden><label><span data-ar="اختر تجربة" data-en="Choose an experiment">Choose an experiment</span> <select data-control="variant"></select></label></div>
+            <div class="timeline" data-control="timeline" dir="ltr"></div>
+            <input data-control="seek" class="seek" dir="ltr" type="range" min="0" max="1000" value="0" data-ar-label="الموضع في العرض" data-en-label="Position in cinema">
+            <div class="transportRow">
+              <div class="controls"><button data-control="prev" type="button" data-ar-label="الفصل السابق" data-en-label="Previous chapter">⏮</button><button class="primary" data-control="play" type="button"></button><button data-control="next" type="button" data-ar-label="الفصل التالي" data-en-label="Next chapter">⏭</button><button data-control="restart" type="button" data-ar-label="أعد الفصل" data-en-label="Restart chapter">↻</button><span class="time" data-control="time" dir="ltr"></span></div>
+              <div class="controls view-controls"><select data-control="speed" data-ar-label="سرعة العرض" data-en-label="Playback speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option selected value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button data-control="liveMode" type="button" class="outline" aria-pressed="true"></button><button data-control="full" type="button" class="outline"><span aria-hidden="true">⛶</span> <span data-control="fullLabel"></span></button></div>
+            </div>
+          </div>
+          
+        </section>
+      </div>
+    </template>
+
+    <section class="section proof-deck cinema-card" id="proof-library" aria-labelledby="proof-heading">
+      <div class="section-head"><h2 id="proof-heading" data-ar="مكتبة البراهين التفاعلية" data-en="Interactive proof library">مكتبة البراهين التفاعلية</h2></div>
+      <div class="layout">
+        <aside class="chapters panel proof-browser" aria-labelledby="proof-list-heading">
+          <h3 id="proof-list-heading" data-ar="اختيار برهان" data-en="Choose a proof">اختيار برهان</h3>
+          <div class="searchRow"><input id="search" type="search" data-ar-label="بحث في البراهين" data-en-label="Search proofs" data-ar-placeholder="ابحث بالاسم أو النص" data-en-placeholder="Search by name or text"><select id="filter" data-ar-label="فلترة الفصول" data-en-label="Filter by chapter"></select></div>
+          <p class="note" id="resultCount" role="status"></p><div class="recordList" id="recordList" dir="ltr"></div><p class="note proof-note" id="recMeta" dir="ltr"></p>            <details class="proof-dependencies" id="proofReference" hidden>
+              <summary data-ar="الاعتماديات والمصدر" data-en="Dependencies and source">الاعتماديات والمصدر</summary>
+              <svg id="proofGraph" class="proofGraph" viewBox="0 0 800 160" role="img" data-ar-label="رسم الاعتماديات المسترجعة" data-en-label="Recovered dependency graph"></svg>
+              <p class="note" id="recHash" dir="ltr"></p><a id="recSourceLink" class="outline" href="#" hidden data-ar="ملف Lean الكامل" data-en="Complete Lean source">ملف Lean الكامل</a>
+              <p class="note" data-ar="يعرض المشغّل النص المؤرشف سطراً سطراً. تتبع الخطوط علاقات الاعتماد المسترجعة." data-en="The player reveals archived text line by line. Links follow recovered dependencies.">يعرض المشغّل النص المؤرشف سطراً سطراً. تتبع الخطوط علاقات الاعتماد المسترجعة.</p>
+            </details>
+        </aside>
+        <section class="player panel proof-player" id="proofPlayer" aria-labelledby="recName">
+          <div class="sceneHead"><div><h3 id="recName" dir="auto" data-ar="عارض البراهين" data-en="Proof player">عارض البراهين</h3></div><span class="pill" data-ar="نصّ Lean مؤرشف" data-en="Archived Lean text">نصّ Lean مؤرشف</span></div>
+          <div id="detail" class="proof-content" hidden>
+            <div class="stage proof-stage"><pre id="recCode" dir="ltr" tabindex="0" data-ar-label="نصّ البرهان" data-en-label="Proof text"></pre></div>
+            <div class="transport proof-transport">
+              <input id="proofSeek" class="seek" dir="ltr" type="range" min="0" max="0" value="0" data-ar-label="الموضع في نص البرهان" data-en-label="Position in proof text">
+              <div class="transportRow">
+                <div class="controls"><button id="proofPrev" type="button" data-ar-label="السطر السابق" data-en-label="Previous line">⏮</button><button id="proofPlay" class="primary" type="button">▶</button><button id="proofNext" type="button" data-ar-label="السطر التالي" data-en-label="Next line">⏭</button><button id="proofRestart" type="button" data-ar-label="أعد البرهان من البداية" data-en-label="Restart proof">↻</button><span class="time" id="proofProgress" dir="ltr"></span></div>
+                <div class="controls"><select id="proofSpeed" data-ar-label="سرعة عرض البرهان" data-en-label="Proof playback speed" dir="ltr"><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button id="proofFull" type="button" class="outline"><span aria-hidden="true">⛶</span> <span id="proofFullLabel"></span></button></div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <details id="appendix" class="panel source-dossier appendix">
+      <summary data-ar="المصادر والشواهد وطلب الملفات" data-en="Sources, receipts and file requests">المصادر والشواهد وطلب الملفات</summary>
+    <section id="evidence" class="section" aria-labelledby="evidence-heading">
+      <div class="section-head"><div><p class="eyebrow" data-ar="مسارات التحقق" data-en="VERIFICATION TRAILS">مسارات التحقق</p><h2 id="evidence-heading" data-ar="الأدلة والمصادر" data-en="Evidence and sources">الأدلة والمصادر</h2></div>
+        <div class="section-actions"><button type="button" class="outline" id="allBtn" data-ar="سجل البراهين" data-en="Proof register">سجل البراهين</button><button type="button" class="outline" id="atlasBtn" data-ar="أطلس Codex" data-en="Codex atlas">أطلس Codex</button><button type="button" class="outline" id="archiveBtn" data-ar="الرسوم البحثية" data-en="Research figures">الرسوم البحثية</button><a id="historySource" class="outline" href="ar.html#history" data-ar="تاريخ البحث" data-en="Research history">تاريخ البحث</a><button type="button" class="outline" id="motion" aria-pressed="false"></button></div>
+      </div>
+      <details class="panel source-dossier"><summary data-ar="فهرس المراجع الأصلية" data-en="Original source index">فهرس المراجع الأصلية</summary><div class="evidence-grid" id="evidenceCards"></div></details>
+      <details class="panel source-dossier" id="cosmic-ledger">
+        <summary data-ar="فهرس الكتل الفعلي · 102 × 64" data-en="Actual block index · 102 × 64">فهرس الكتل الفعلي · 102 × 64</summary>
+        <p data-ar="اختر نسخة وكتلة لتتبع الهوية والحدود والقيمة المحفوظة من سجل Lean، دون تغيير الرسم أو العدّ." data-en="Select a copy and block to trace its identity, bounds and conserved value from the Lean ledger without changing the drawing or count.">اختر نسخة وكتلة لتتبع الهوية والحدود والقيمة المحفوظة.</p>
+        <div class="astro-select"><label><span data-ar="النسخة" data-en="Copy">النسخة</span><select id="cosmicCopy" dir="ltr"></select></label><label><span data-ar="الكتلة" data-en="Block">الكتلة</span><select id="cosmicBlock" dir="ltr"></select></label></div>
+        <dl id="cosmicRecord" class="scene-metrics" aria-live="polite"></dl>
+        <p><a href="Archived64T.lean">Archived64T.lean</a> · <a href="64T-summary-certificate.json">64T certificate</a></p>
+      </details>
+      <details class="panel source-dossier" id="astronomy-index">
+        <summary data-ar="الفلك · الصور المرجعية ومقارنة النماذج" data-en="Astronomy · reference images and model comparisons">الفلك · الصور المرجعية ومقارنة النماذج</summary>
+        <p data-ar="الصور الفلكية شواهد رصدية على الأشكال فقط. الكتل العددية ومساراتها من سجل المشروع، وقانون كبلر مستقل عن برهان مكة. الصور تفتح من خوادم NASA عند الاتصال؛ تعمل المحركات دون اتصال." data-en="Astronomical images document observed forms only. Numerical blocks and paths come from the project ledger; Kepler's model is independent of Makkah proofs. Images load from NASA online; the engines run offline.">الصور الفلكية شواهد رصدية على الأشكال فقط.</p>
+        <div class="astro-index">
+          <article><a href="https://science.nasa.gov/asset/hubble/hubble-image-of-m101/" target="_blank" rel="noopener"><img loading="lazy" data-astro-src="https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2009/02/STScI-01EVT5S0014XSYMBAATA2CC769.tif?fit=clip&amp;h=1280&amp;w=1280" alt="M101 — Hubble"><strong>M101 · Hubble</strong></a><p>NASA, ESA, Hubble science team</p><p data-ar="الأذرع الحلزونية والتوزيع غير المنتظم؛ مرجع للإخراج لا لديناميكا الجاذبية في السجل." data-en="Spiral arms and irregular distributions: visual reference, not gravitational dynamics of the ledger.">الأذرع الحلزونية والتوزيع غير المنتظم.</p></article>
+          <article><a href="https://science.nasa.gov/photojournal/at-a-tilt/" target="_blank" rel="noopener"><img loading="lazy" data-astro-src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia08/pia08370/PIA08370.jpg?fit=clip&amp;h=150&amp;w=150" alt="Saturn — Cassini PIA08370"><strong>Saturn · Cassini PIA08370</strong></a><p>NASA/JPL/Space Science Institute</p><p data-ar="الحلقات المائلة والمنظور المداري." data-en="Tilted rings and orbital projection.">الحلقات المائلة والمنظور المداري.</p></article>
+          <article><a href="https://science.nasa.gov/solar-system/orbits-and-keplers-laws/" target="_blank" rel="noopener"><strong data-ar="قوانين كبلر" data-en="Kepler's laws">قوانين كبلر</strong></a><p dir="ltr">M = E − e sin(E) · T² ∝ a³</p><p data-ar="نموذج مداري مستقل في المشهد: حل معادلة كبلر عددياً لمدار إهليلجي." data-en="Independent orbital inset: numerical solution of Kepler's equation for an ellipse.">نموذج مداري مستقل.</p></article>
+          <article><a href="https://science.nasa.gov/missions/hubble/the-colliding-spiral-galaxies-of-arp-274/" target="_blank" rel="noopener"><strong>Arp 274 · Hubble</strong></a><p>NASA, ESA, M. Livio (STScI), Hubble Heritage Team</p><p data-ar="مقارنة شكلية للمدارات المتقاطعة، لا إثبات للتركيب العددي." data-en="Visual comparison for intersecting paths, not evidence for numerical composition.">مقارنة شكلية للمدارات المتقاطعة.</p></article>
+        </div>
+        <p><a href="cosmic-method.md" data-ar="منهج المحركات الجديدة ومراجعها" data-en="New engine methodology and references">منهج المحركات الجديدة ومراجعها</a></p>
+      </details>
+      <details class="panel source-dossier" id="spatial-method">
+        <summary data-ar="مصدر خريطة الاعتماديات" data-en="Source of the dependency graph">مصدر خريطة الاعتماديات</summary>
+        <p data-ar="استُخرجت مراجع الأنواع والقيم من تصريحات Lean 4.19.0 المحلية. بعد طيّ مسارات التصريحات المساعدة ظهر 62 تصريحاً، منها 46 قضية مسجّلة، و81 علاقة محلية موجّهة. عند إبراز تصريح يميّز العداد بين ما يعتمد عليه وما يعتمد عليه الآخرون." data-en="Type and value references were extracted from local Lean 4.19.0 declarations. Collapsing auxiliary paths leaves 62 declarations, including 46 registered theorems, and 81 directed local dependencies. Highlighting one declaration separates its dependencies from the declarations that use it.">استُخرجت مراجع الأنواع والقيم من تصريحات Lean 4.19.0 المحلية. بعد طيّ مسارات التصريحات المساعدة ظهر 62 تصريحاً، منها 46 قضية مسجّلة، و81 علاقة محلية موجّهة.</p>
+        <p data-ar="تتغيّر المواضع المرئية من الطبقات إلى المدارات والحلقة الواسعة والمجموعتين. في كل هيئة تبقى هويات العقد وأزواج المصدر والهدف ثابتة. الحلقة والمراكز إحداثيات للعرض." data-en="The drawing moves between layers, a folded orbit, a wide ring, and two clusters. Node identities and directed source–target pairs stay fixed throughout. Rings and centers are layout coordinates.">تتغيّر المواضع المرئية وتبقى هويات العقد وأزواج المصدر والهدف ثابتة.</p>
+        <div class="section-actions"><a class="outline" href="spatial-verification.json" data-ar="إيصال التحقق" data-en="Verification receipt">إيصال التحقق</a><a class="outline" href="spatial-compiled-dependencies.json" data-ar="بيانات الاستخراج من Lean" data-en="Compiled Lean dependency data">بيانات الاستخراج من Lean</a></div>
+      </details>
+
+      <details class="panel source-dossier" id="proof-guide">
+        <summary data-ar="دليل الفصول الصورية الجديدة" data-en="Guide to the new proof chapters">دليل الفصول الصورية الجديدة</summary>
+        <table class="source-table">
+          <thead><tr><th scope="col" data-ar="الفصل" data-en="Chapter">الفصل</th><th scope="col" data-ar="ما يتحقق في Lean" data-en="What Lean checks">ما يتحقق في Lean</th><th scope="col" data-ar="المصدر" data-en="Source">المصدر</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><button type="button" data-play-reel="decimal" data-ar="القطع العشري" data-en="Decimal cut">القطع العشري</button></th><td data-ar="إعادة تركيب العدد من باقي القسمة وخارجها، وحساب المتمّم واستعادة الخانة بعد الحمل." data-en="Reconstruction from quotient and remainder, decimal complementation, and reversing a carry.">إعادة تركيب العدد من باقي القسمة وخارجها، وحساب المتمّم واستعادة الخانة بعد الحمل.</td><td><a href="DecimalTailClosure.lean">Lean</a></td></tr>
+            <tr><th scope="row"><button type="button" data-play-reel="center" data-ar="المركز الموزون" data-en="Weighted center">المركز الموزون</button></th><td data-ar="وجود مركز وحيد عند مجموع أوزان غير صفري، وثبات العزم عند انعدام المجموع." data-en="A unique center for nonzero total weight, and a constant moment when the weight sum vanishes.">وجود مركز وحيد عند مجموع أوزان غير صفري، وثبات العزم عند انعدام المجموع.</td><td><a href="WeightedCenter.lean">Lean</a></td></tr>
+            <tr><th scope="row"><button type="button" data-play-reel="transport" data-ar="النقل والقطع" data-en="Transport and cuts">النقل والقطع</button></th><td data-ar="صيغة الباقي لوحدات نقل قابلة للتنفيذ، وامتناع الوصول من داخل قطع مغلق إلى خارجه." data-en="The residual formula for feasible transfers, and the obstruction to leaving a closed cut.">صيغة الباقي لوحدات نقل قابلة للتنفيذ، وامتناع الوصول من داخل قطع مغلق إلى خارجه.</td><td><a href="TransportCut.lean">Lean</a></td></tr>
+            <tr><th scope="row"><button type="button" data-play-reel="stock" data-ar="إغلاق المخزون" data-en="Stock closure">إغلاق المخزون</button></th><td data-ar="مع سعة موجبة ومخزون أولي ضمنها، يكافئ الإغلاق وقوع المجموع المحفوظ داخل المجال." data-en="With positive capacity and valid initial stock, closure is equivalent to the conserved total lying within the interval.">مع سعة موجبة ومخزون أولي ضمنها، يكافئ الإغلاق وقوع المجموع المحفوظ داخل المجال.</td><td><a href="JointResidualClosure.lean">Lean</a></td></tr>
+            <tr><th scope="row"><button type="button" data-play-reel="drive" data-ar="خطة Drive" data-en="Drive plan">خطة Drive</button></th><td data-ar="تكافؤ الخطة المقبولة مع مسار Run، وربط وجود خطة إغلاق بقبول الأقنعة تحت فرض قانونية الخانات." data-en="Equivalence between accepted plans and the Run relation, and equivalence with closing mask acceptance on legal digits.">تكافؤ الخطة المقبولة مع مسار Run، وربط وجود خطة إغلاق بقبول الأقنعة تحت فرض قانونية الخانات.</td><td><a href="DriveTraceRefinement.lean">Lean</a></td></tr>
+            <tr><th scope="row"><button type="button" data-play-reel="fleet" data-ar="فيلم التريليون" data-en="One-trillion film">فيلم التريليون</button></th><td data-ar="حساب الرصيد وربط نقاط الحفظ اللاحقة في النموذج. تقارير الأرشيف توثّق تدقيق ملفات الجولة." data-en="Position accounting and later checkpoint links in the model. The archive reports document the run-file audit.">حساب الرصيد وربط نقاط الحفظ اللاحقة في النموذج. تقارير الأرشيف توثّق تدقيق ملفات الجولة.</td><td><a href="FleetArchive20261204.lean">Lean</a></td></tr>
+          </tbody>
+        </table>
+      </details>
+      <article class="fleet-panel panel">
+        <div class="fleet-head"><div><h3 data-ar="مسير الأسطول المدقّق" data-en="Fleet audit trail">مسير الأسطول المدقّق</h3><p data-ar="الرصيد المتراكم من الخانات الموسومة عبر الترتيبين" data-en="Cumulative tagged positions across both orderings">الرصيد المتراكم من الخانات الموسومة عبر الترتيبين</p></div><a class="outline" id="fleetReport" href="ar.html#fleet" data-ar="تقرير التدقيق" data-en="Audit report">تقرير التدقيق</a></div>
+        <div id="fleetStops" class="fleet-stops" aria-label="Fleet checkpoints"></div>
+        <div class="fleet-readout" aria-live="polite"><div><p class="eyebrow" id="fleetPhase"></p><strong id="fleetCount" dir="ltr"></strong></div><p id="fleetNote"></p></div>
+      </article>
+      <details class="panel source-dossier" id="fleet-method">
+        <summary data-ar="من سجل التشغيل إلى عدّ التريليون" data-en="From the run log to one trillion">من سجل التشغيل إلى عدّ التريليون</summary>
+        <p data-ar="يصف صاحب البحث الجولة بأنها أُديرت مع ChatGPT في بيئة سحابية. يوثّق سجل البدء سبع عمليات عاملة وتسعة معالجات منطقية مرئية على مضيف x86_64. قُسّمت الوظائف على 100 سيارة منطقية، وخُتمت 1,221 مرحلة. يوضح السجل بنية التنفيذ على المضيف." data-en="The researcher describes the run as managed with ChatGPT in a cloud environment. The start log records seven worker processes and nine visible logical CPUs on an x86_64 host. Jobs were assigned across 100 logical cars and 1,221 stages were sealed.">يصف صاحب البحث الجولة بأنها أُديرت مع ChatGPT في بيئة سحابية. يوثّق سجل البدء سبع عمليات عاملة وتسعة معالجات منطقية مرئية على مضيف x86_64. قُسّمت الوظائف على 100 سيارة منطقية، وخُتمت 1,221 مرحلة.</p>
+        <table class="source-table">
+          <thead><tr><th scope="col" data-ar="مقياس GPT5816" data-en="GPT5816 measure">مقياس GPT5816</th><th scope="col" data-ar="القيمة" data-en="Value">القيمة</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-ar="الكتل الجديدة لكل ترتيب" data-en="New blocks per ordering">الكتل الجديدة لكل ترتيب</th><td><bdi>500,121,145</bdi></td></tr>
+            <tr><th scope="row" data-ar="المواضع الجديدة عبر الترتيبين" data-en="New positions across both orderings">المواضع الجديدة عبر الترتيبين</th><td><bdi>500,121,145 × 1,000 × 2 = 1,000,242,290,000</bdi></td></tr>
+            <tr><th scope="row" data-ar="الانتقالات في الاتجاهين" data-en="Transitions in both directions">الانتقالات في الاتجاهين</th><td><bdi>2,002,485,075,842</bdi></td></tr>
+            <tr><th scope="row" data-ar="الزمن حتى الختم" data-en="Run to seal">الزمن حتى الختم</th><td><bdi>2,662.633</bdi> <span data-ar="ثانية" data-en="seconds">ثانية</span></td></tr>
+          </tbody>
+        </table>
+        <p data-ar="تُحسب هوية كل موضع من الترتيب والكتلة والموضع داخل الكتلة. في الشهادة التاريخية الأخرى، تبدأ 64T من 102 كتلة مجموع أطوالها تريليون، ثم تضاعف ست مرات. يجمع Lean المسارات عند توفر الشواهد المحلية واستقلال خانات الحالة." data-en="A position is identified by its ordering, block and place in the block. The separate historical 64T certificate starts with 102 blocks totaling one trillion positions, then doubles six times. The Lean composition combines paths given local witnesses on independent state slots.">تُحسب هوية كل موضع من الترتيب والكتلة والموضع داخل الكتلة. في الشهادة التاريخية الأخرى، تبدأ 64T من 102 كتلة مجموع أطوالها تريليون، ثم تضاعف ست مرات. يجمع Lean المسارات عند توفر الشواهد المحلية واستقلال خانات الحالة.</p>
+        <div class="section-actions"><a class="outline" href="7W-RUN-START.json" data-ar="سجل البدء" data-en="Run start log">سجل البدء</a><a class="outline" href="fleet-20261203.ar.txt" data-ar="تقرير التريليون" data-en="One-trillion audit (Arabic)">تقرير التريليون</a><a class="outline" href="64T-summary-certificate.json" data-ar="شهادة 64T" data-en="64T certificate">شهادة 64T</a><a class="outline" href="IndependentComposition.lean" data-ar="برهان التركيب" data-en="Composition proof">برهان التركيب</a></div>
+      </details>
+      <details class="panel source-dossier" id="fleet-witnesses">
+        <summary data-ar="شواهد عتبات التريليون" data-en="Trillion-threshold receipts">شواهد عتبات التريليون</summary>
+        <p data-ar="يضم الإيصال الختم السابق والختم الذي بلغ العتبة في الحالات المتاحة. صفّ 1T يعرض مرساة التدقيق التي بدأنا منها، وصفّ 8T يعرض رصيد الختم النهائي المدقّق." data-en="Where available, the receipt pairs the preceding seal with the first seal that crossed the threshold. The 1T row reports the audit anchor, and the 8T row reports the audited end seal.">يضم الإيصال الختم السابق والختم الذي بلغ العتبة في الحالات المتاحة. صفّ 1T يعرض مرساة التدقيق، وصفّ 8T يعرض رصيد الختم النهائي المدقّق.</p>
+        <table class="source-table">
+          <thead><tr><th scope="col" data-ar="العتبة" data-en="Threshold">العتبة</th><th scope="col" data-ar="الختم" data-en="Seal">الختم</th><th scope="col" data-ar="الخانات الموسومة" data-en="Tagged positions">الخانات الموسومة</th><th scope="col" data-ar="نوع الشاهد" data-en="Receipt type">نوع الشاهد</th></tr></thead>
+          <tbody id="fleetWitnessRows"></tbody>
+        </table>
+        <div class="section-actions"><a class="outline" href="fleet-art-receipt.json" data-ar="الإيصال بالأرقام والبصمات" data-en="Receipt with counts and fingerprints">الإيصال بالأرقام والبصمات</a><a class="outline" href="FleetArchive20261203.lean" data-ar="نموذج Lean للأرشيف" data-en="Lean archive model">نموذج Lean للأرشيف</a></div>
+      </details>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="section-head"><h2 id="contact-heading" data-ar="عن المشروع وطلب الملفات" data-en="About the project and file requests">عن المشروع وطلب الملفات</h2></div>
+      <div class="contact-card">
+        <article class="panel source-note">
+          <h3 data-ar="البحث والتواصل" data-en="Research and correspondence">البحث والتواصل</h3>
+          <p data-ar="فرضية مكة مشروع بحثي مستقل. استُخدمت أدوات OpenAI، ومنها ChatGPT وCodex، في تنظيم المواد وتطوير العرض. لا يُفهم من استخدام هذه الأدوات اعتماد المشروع أو رعايته من OpenAI." data-en="The Makkah Hypothesis is an independent research project. OpenAI tools, including ChatGPT and Codex, helped organize the materials and develop the presentation. Use of these tools does not imply OpenAI endorsement or sponsorship.">فرضية مكة مشروع بحثي مستقل. استُخدمت أدوات OpenAI، ومنها ChatGPT وCodex، في تنظيم المواد وتطوير العرض. لا يُفهم من استخدام هذه الأدوات اعتماد المشروع أو رعايته من OpenAI.</p>
+          <p data-ar="سبق عرض المشروع بصيغته الأولى، ويحتفظ صاحبه بالملفات الأصلية ومواد التحقق. يمكن طلبها عبر نموذج التواصل في FadeIdee.com." data-en="An earlier version of the project was presented. The researcher holds the original files and verification materials. Requests can be made through the contact form on FadeIdee.com.">سبق عرض المشروع بصيغته الأولى، ويحتفظ صاحبه بالملفات الأصلية ومواد التحقق. يمكن طلبها عبر نموذج التواصل في FadeIdee.com.</p>
+          <a class="outline" href="https://www.fadeidee.com/contact-desk/contact" data-ar="التواصل عبر FadeIdee.com" data-en="Contact via FadeIdee.com">التواصل عبر FadeIdee.com</a>
+        </article>
+      </div>
+    </section>
+    </details>
+    <footer><span dir="ltr">MAKKAH · 2026</span><a class="outline" href="https://www.fadeidee.com/contact-desk/contact" data-ar="طلب الملفات" data-en="Request files">طلب الملفات</a><p data-ar="يضم سجل العرض 420 مدخلاً فريداً، منها 15 إضافة من السجلات الصورية المدقّقة. توثّق المصادر فحص Lean وتدقيق الأسطول." data-en="The cinema register has 420 distinct entries, including 15 additions from checked formal registers. The sources document the Lean checks and fleet audit.">يضم سجل العرض 420 مدخلاً فريداً، منها 15 إضافة من السجلات الصورية المدقّقة. توثّق المصادر فحص Lean وتدقيق الأسطول.</p></footer>
+  </main>
+
+  <dialog id="archiveDialog" aria-labelledby="archive-heading">
+    <div class="modalHead"><h2 id="archive-heading" data-ar="الرسوم البحثية الأصلية" data-en="Original research figures">الرسوم البحثية الأصلية</h2><button class="outline close" type="button" data-close="archiveDialog" data-ar-label="أغلق" data-en-label="Close">✕</button></div>
+    <div class="modalBody"><div class="searchRow" id="assetButtons"></div><img class="asset" id="assetImg" alt=""><p class="note" id="assetLabel" dir="auto"></p></div>
+  </dialog>
+  <dialog id="atlasDialog" aria-labelledby="atlas-heading">
+    <div class="modalHead"><h2 id="atlas-heading" data-ar="الأطلس الأصلي · 27 نوفمبر 2026" data-en="Original atlas · 27 November 2026">الأطلس الأصلي · 27 نوفمبر 2026</h2><button class="outline close" type="button" data-close="atlasDialog" data-ar-label="أغلق" data-en-label="Close">✕</button></div>
+    <iframe title="Original Codex proof atlas" id="atlasFrame" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+  </dialog>
+</body>
+</html>
+
+
+
