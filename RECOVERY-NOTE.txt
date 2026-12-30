@@ -1,0 +1,28 @@
+MAKKAH ORBIT LAB — RECOVERED PACKAGE
+Recovered on: 2026-09-17
+
+PRIMARY GAME:
+Makkah-Orbit-Lab-v0.2.3-Standalone.html
+
+IDENTITY:
+- UI: Makkah Orbit Lab v0.2.3
+- Canonical game protocol: GAME_PROTOCOL v0.2
+- Standalone local HTML application.
+- No auto-solver.
+- No undo/backtracking.
+- Forward local window = 3 cells.
+- Start from 0_B.
+- 180-degree rotation only after first side is closed.
+- Final CLOSED requires all non-base cells locked, A=0, and no stored carry/output remaining.
+
+RECOVERED SUPPORTING REFERENCES:
+- GAME_PROTOCOL_v0.2_AR.md
+- makkah-v0.3-CORE-TEST-01-TO-10-CLOSED.txt
+- PACKAGE-STATUS-v0.1.txt
+
+IMPORTANT LINEAGE NOTE:
+The game UI version (v0.2.3), game protocol version (v0.2), and research-series label (makkah-v0.3)
+are separate version tracks. They must not be collapsed into one version number.
+
+This recovery does not claim that a newer vNext package had been finalized.
+The later vNext discussion remained a test direction built from the frozen originals.

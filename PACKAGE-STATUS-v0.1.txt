@@ -1,0 +1,29 @@
+MAKKAH ORBIT LAB v0.1 — PACKAGE STATUS
+2026-08-15
+
+ENGINE TESTS:
+- Seed reproducibility: PASS
+- Base zero enforced: PASS
+- Local window max 3: PASS
+- Remote jump blocked: PASS
+- Base open 10-d + carry1: PASS
+- First move forced from 0_B: PASS
+- Locked cell backward reuse blocked: PASS
+- 180-degree gate: PASS
+- Negative integers allowed / no fractions introduced by core ops: PASS
+- Equal stored carry/output pair symmetry: PASS
+TOTAL: 10/10 PASS
+
+PACKAGE SMOKE: PASS
+
+VISUAL REVIEW:
+- Static render reviewed with the same CSS/layout: calm light interface, full-sequence grid, four-slot calculator, tray, audit panel and gated 180 control are readable.
+- The research environment blocks local/localhost browser pages by policy, so the visual verification used a static render rather than a live browser screenshot. Engine behavior was tested directly with Node.
+
+BOUNDARY:
+- No auto-solver.
+- No undo/backtracking.
+- No remote cell access.
+- No fractions/division.
+- No implanted K10/K20/K100 lock engine yet.
+- No cryptographic or physical claims.
