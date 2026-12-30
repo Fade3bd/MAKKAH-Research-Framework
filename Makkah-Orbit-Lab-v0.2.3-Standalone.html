@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>مختبر مكة المداري v0.2.1 — FadeIdee</title>
+  <style>
+:root {
+  --bg:#f3f2ee;
+  --panel:#ffffff;
+  --ink:#252525;
+  --muted:#77746d;
+  --line:#dcd9d1;
+  --soft:#efede7;
+  --accent:#315a63;
+  --accent-soft:#e5eef0;
+  --success:#35654d;
+  --zero:#dedede;
+  --base:#202020;
+  font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:10px 13px}
+button:hover:not(:disabled){border-color:#aaa69d}
+button:disabled{opacity:.34;cursor:not-allowed}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.shell{max-width:1320px;margin:0 auto;padding:18px}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:13px}
+h1{margin:0;font-size:24px;font-weight:760}
+h1 span{font-size:13px;color:var(--muted)}
+.topbar p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.resource-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;font-size:12px;white-space:nowrap}
+.resource-link:hover{border-color:#aaa69d}
+.badge{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;white-space:nowrap}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.panel-title{font-size:15px;font-weight:760;margin-bottom:11px}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.muted{color:var(--muted);font-size:12px}
+
+.setup-panel,.full-view-panel,.play-panel,.cycle-output-panel{margin-bottom:12px}
+.quick-controls{display:grid;grid-template-columns:minmax(120px,180px) minmax(120px,180px) minmax(190px,1fr) auto;gap:9px;align-items:end}
+label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}
+input,select,textarea{border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff;color:var(--ink)}
+.big-generate{min-height:42px;font-weight:760}
+.status-inline{font-size:12px;color:var(--muted)}
+.status-inline b{color:var(--ink);font-weight:700}
+
+.full-view{min-height:230px;max-height:650px;overflow:auto;border:1px solid var(--soft);border-radius:12px;background:#fafafa;padding:10px}
+.line-view{display:flex;align-items:stretch;gap:3px;min-width:max-content;direction:ltr;padding:20px 10px;position:relative}
+.line-view::before{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:#cfcac0;transform:translateY(-1px);z-index:0}
+.line-view .number-cell{z-index:1}
+.number-cell{width:34px;min-width:34px;height:46px;border:1px solid var(--line);background:#fff;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.number-cell small{font-size:8px;color:var(--muted)}
+.number-cell strong{font-size:16px}
+.number-cell.locked{background:var(--zero);color:#777}
+.number-cell.base{background:var(--base);color:#fff;border-color:var(--base)}
+.number-cell.base small{color:#bbb}
+.number-cell.window{outline:2px solid #94b8bf;outline-offset:1px}
+.number-cell.selected{outline:3px solid var(--accent);outline-offset:1px}
+.grid-view{display:grid;grid-template-columns:repeat(20,34px);gap:3px;direction:ltr;width:max-content;padding:6px}
+.spiral-wrap{width:min(760px,92vw);height:min(760px,92vw);margin:auto;direction:ltr}
+.spiral-svg{width:100%;height:100%;background:#fafafa;border-radius:10px}
+
+/* Longitudinal distribution network v0.2.3.
+   Every original sequence cell remains on one true vertical rail: N=160 renders
+   160 vertical cells and N=2000 renders 2000 vertical cells.  Nothing is removed
+   or replaced.  At positions 10,20,30,... a visual zero-axis marker is added and
+   a horizontal decimal ruler repeats that block's ten original cells.  The guide
+   marker is presentation only; it never changes the arithmetic state or digits. */
+.longitudinal-network{position:relative;direction:ltr;width:min(100%,820px);margin:0 auto;padding:20px 8px 60px}
+.longitudinal-guide{position:absolute;top:20px;bottom:30px;left:50%;width:3px;background:#c7c1b8;transform:translateX(-1.5px);border-radius:3px;z-index:0}
+.longitudinal-stream{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px}
+.long-step{position:relative;width:100%;min-height:52px;display:flex;justify-content:center;align-items:center}
+.long-step>.number-cell{z-index:5;width:38px;min-width:38px;height:46px;border-radius:8px;box-shadow:0 0 0 4px #fafafa}
+.long-step.decade{min-height:118px;margin:8px 0 14px}
+.long-step.decade::before{content:"";position:absolute;left:3%;right:3%;top:50%;height:2px;background:#c7c1b8;transform:translateY(-1px);z-index:1}
+.long-decade-zero{position:absolute;left:50%;top:17px;transform:translateX(-50%);z-index:7;width:34px;height:24px;border-radius:999px;border:2px solid #aaa49b;background:#fafafa;color:#777;display:flex;align-items:center;justify-content:center;font:700 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;box-shadow:0 0 0 4px #fafafa;pointer-events:none}
+.long-decade-zero small{font-size:8px;margin-left:3px;color:#aaa49b}
+.long-decimal-ruler{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(10,32px);gap:3px;align-items:center;justify-content:center;z-index:3;width:max-content;padding:4px 8px;border-radius:10px;background:rgba(250,250,250,.94)}
+.long-decimal-ruler .number-cell{width:32px;min-width:32px;height:42px;border-radius:7px}
+.long-decimal-ruler .number-cell small{font-size:7px}
+.long-decimal-ruler .number-cell strong{font-size:14px}
+.long-step.decade>.number-cell{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:8}
+.long-decade-label{position:absolute;left:calc(50% + 27px);top:14px;font-size:9px;color:#aaa59d;background:#fafafa;padding:1px 5px;border-radius:999px;z-index:8;white-space:nowrap}
+.long-empty-note{padding:22px;text-align:center;color:var(--muted)}
+
+@media(max-width:560px){
+  .full-view{padding:3px;max-height:650px}
+  .longitudinal-network{width:100%;padding:14px 1px 40px}
+  .longitudinal-stream{gap:7px}
+  .long-step{min-height:48px}
+  .long-step>.number-cell{width:36px;min-width:36px;height:44px}
+  .long-step.decade{min-height:112px;margin:7px 0 12px}
+  .long-decimal-ruler{grid-template-columns:repeat(10,27px);gap:2px;padding:4px}
+  .long-decimal-ruler .number-cell{width:27px;min-width:27px;height:39px;border-radius:6px}
+  .long-decimal-ruler .number-cell small{font-size:6px}
+  .long-decimal-ruler .number-cell strong{font-size:13px}
+  .long-decade-zero{top:14px;width:32px;height:22px}
+  .long-step.decade::before{left:1%;right:1%}
+}
+@media(max-width:390px){
+  .long-decimal-ruler{grid-template-columns:repeat(10,25px);gap:1.5px}
+  .long-decimal-ruler .number-cell{width:25px;min-width:25px;height:37px}
+}
+.play-panel{padding:12px}
+.calculator-box{border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px;transition:.16s ease}
+.calculator-box:not(.active){background:#faf9f6;border-style:dashed;padding:8px 10px}
+.calc-prompt{text-align:center;color:var(--muted);font-size:13px;padding:7px}
+.calculator-body{display:none}
+.calculator-box.active .calculator-body{display:block}
+.calculator-box.active .calc-prompt{display:none}
+.play-panel.minimized .calculator-box,.play-panel.minimized .progress-line,.play-panel.minimized .rotation-zone{display:none}
+.play-panel.minimized{padding-bottom:8px}
+.calc-toggle{border:1px solid var(--line);background:#faf9f6;padding:6px 10px;border-radius:9px;font-size:12px;white-space:nowrap}
+.calc-head-actions{display:flex;align-items:center;gap:8px}
+.play-status{font-size:12px;color:var(--accent);font-weight:700}
+.four-slots{display:grid;grid-template-columns:repeat(4,minmax(105px,1fr));gap:9px;direction:ltr}
+.slot{height:94px;border:1px solid var(--line);border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.slot small{font-size:11px;color:var(--muted);direction:rtl}
+.slot strong{font-size:29px;direction:ltr}
+.slot em{font-size:10px;font-style:normal;color:var(--muted);direction:rtl}
+.slot.accumulator{background:#f3f0e8}
+.slot.cell-slot{cursor:pointer}
+.slot.cell-slot.selected{background:var(--accent-soft);border-color:var(--accent)}
+.slot.cell-slot.locked{background:var(--zero)}
+.selection-formula{margin:11px 0 9px;padding:9px 11px;border-radius:10px;background:#faf9f6;border:1px solid var(--soft);text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:rtl;font-size:13px}
+.simple-calculator{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;min-height:44px}
+.calc-action{min-width:130px;font-weight:680}
+.progress-line{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:13px;color:var(--muted);font-size:12px}
+.progress-line b{color:var(--ink);font-family:ui-monospace,monospace}
+.rotation-zone{margin-top:13px;border-top:1px solid var(--line);padding-top:12px;display:flex;gap:10px;align-items:center}
+.rotate-btn{flex:1;padding:13px;font-weight:780}
+.rotate-btn.ready{background:var(--accent);color:#fff;border-color:var(--accent)}
+.win-message{flex:1;padding:12px;border-radius:10px;background:#e9f3ec;color:var(--success);text-align:center;font-weight:800;direction:ltr}
+
+.cycle-output-panel{border-style:dashed}
+.cycle-output-entry{display:grid;grid-template-columns:1fr auto;gap:8px}
+.cycle-output-entry input{direction:ltr;text-align:left}
+.cycle-output-list{min-height:42px;margin-top:9px;padding:8px;border-radius:10px;background:#fafafa;border:1px solid var(--soft);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.cycle-output-chip{display:inline-flex;padding:6px 10px;border-radius:999px;background:#ece9e2;border:1px solid var(--line);font-family:ui-monospace,monospace;direction:ltr;font-size:13px}
+
+.backstage{margin-top:12px;padding:12px}
+.backstage>summary{cursor:pointer;font-weight:730;color:#555;list-style:none}
+.backstage>summary::-webkit-details-marker{display:none}
+.backstage>summary::before{content:'⋯';display:inline-block;margin-left:8px;color:var(--muted)}
+.backstage-note{margin:10px 0}
+.backstage-grid{display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;align-items:end}
+.inner-details{margin-top:10px;border-top:1px solid var(--soft);padding-top:9px}
+.inner-details summary{cursor:pointer;font-size:13px;color:var(--accent)}
+.memory-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:9px 0}
+.tray{min-height:48px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding:7px;background:#fafafa;border:1px dashed var(--line);border-radius:10px;direction:ltr}
+.tray-token{min-width:46px;padding:6px 8px;font-family:ui-monospace,monospace}
+.tray-token.selected{background:var(--accent);color:#fff}
+.button-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.import-inner{margin-top:9px;display:grid;grid-template-columns:2fr 1fr auto 1fr auto;gap:8px;align-items:end}
+.import-inner textarea{grid-column:1/-1;direction:ltr;text-align:left}
+.audit-log{margin:9px 0 0;padding:0 22px 0 0;max-height:390px;overflow:auto;font-size:12px}
+.audit-log li{padding:6px 4px;border-bottom:1px solid #f0eee9}
+.audit-log code{direction:ltr;unicode-bidi:embed;font-family:ui-monospace,monospace}
+.hidden-stats{display:none}
+
+dialog{width:min(720px,90vw);border:1px solid var(--line);border-radius:14px;padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.25)}
+dialog pre{direction:ltr;text-align:left;background:#111;color:#ddd;padding:12px;border-radius:10px;max-height:55vh;overflow:auto}
+
+@media(max-width:850px){
+  .quick-controls{grid-template-columns:1fr 1fr}
+  .four-slots{grid-template-columns:repeat(2,1fr)}
+  .backstage-grid,.import-inner{grid-template-columns:1fr 1fr}
+  .button-grid{grid-template-columns:repeat(2,1fr)}
+  .play-panel{position:sticky;bottom:6px;z-index:40;box-shadow:0 -8px 24px rgba(0,0,0,.07)}
+  .play-panel.minimized{bottom:4px;box-shadow:0 -3px 12px rgba(0,0,0,.04)}
+}
+@media(max-width:520px){
+  .shell{padding:9px}
+  .topbar{flex-direction:column}
+  .quick-controls{grid-template-columns:1fr}
+  .four-slots{grid-template-columns:repeat(2,1fr)}
+  .calc-action{min-width:calc(50% - 5px)}
+  .cycle-output-entry{grid-template-columns:1fr}
+  .progress-line{gap:12px}
+}
+
+</style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar simple-topbar">
+      <div>
+        <h1>مختبر مكة المداري <span>v0.2.3 · Protocol v0.2</span></h1>
+        <p>المسار الطولي يحتفظ بكل خانات السلسلة، مع مسطرة عشرية عند 10، 20، 30… — الحساب يبقى محلياً ووفق نفس بروتوكول v0.2.</p>
+      </div>
+      <div class="top-actions">
+        <a class="resource-link" href="data/Makkah_Hypothesis_COMPLETE_RESEARCH_ARCHIVE_v1.0_2026-08-15.zip">بيانات البحث</a>
+        <div class="badge" id="phaseBadge">جاهز</div>
+      </div>
+    </header>
+
+    <section class="panel setup-panel compact-setup">
+      <div class="quick-controls">
+        <label>طول السلسلة
+          <select id="sizeSelect"></select>
+        </label>
+        <label>الشكل
+          <select id="viewSelect">
+            <option value="longitudinal">طولي — كل الخانات + مسطرة كل 10</option>
+            <option value="line">أفقي — خط واحد</option>
+            <option value="spiral">مداري / حلزوني</option>
+            <option value="grid">شبكة خلايا</option>
+          </select>
+        </label>
+        <button class="primary big-generate" id="generateBtn">توليد سلسلة وابدأ</button>
+        <button id="restartBtn" title="يعيد نفس السلسلة من نفس Seed">↺ نفس السلسلة</button>
+      </div>
+    </section>
+
+    <section class="panel full-view-panel">
+      <div class="panel-title row-between">
+        <span>الشبكة</span>
+        <span class="status-inline">
+          <b id="miniSize">—</b> خانة · مركز <b id="miniBase">—</b> · <b id="orientationLabel">0°</b>
+        </span>
+      </div>
+      <div id="fullView" class="full-view"></div>
+    </section>
+
+    <section class="panel play-panel">
+      <div class="panel-title row-between">
+        <span>الآلة الحاسبة المحلية</span>
+        <div class="calc-head-actions">
+          <span class="play-status" id="playStatus">اختر من الخانات الثلاث</span>
+          <button type="button" class="calc-toggle" id="calcToggleBtn" aria-expanded="true">▾ تصغير</button>
+        </div>
+      </div>
+
+      <div id="calculatorBox" class="calculator-box">
+        <div id="calculatorPrompt" class="calc-prompt">اضغط خانة رقمية من نافذة العمل لتشغيل الحاسبة.</div>
+        <div class="calculator-body">
+          <div class="four-slots play-slots">
+            <div class="slot accumulator" id="accSlot">
+              <small>المحصلة A</small>
+              <strong id="accValue">0</strong>
+              <em>تتراكم هنا</em>
+            </div>
+            <button class="slot cell-slot" data-window-slot="0"><small>1</small><strong>—</strong><em>—</em></button>
+            <button class="slot cell-slot" data-window-slot="1"><small>2</small><strong>—</strong><em>—</em></button>
+            <button class="slot cell-slot" data-window-slot="2"><small>3</small><strong>—</strong><em>—</em></button>
+          </div>
+
+          <div class="selection-formula" id="selectionFormula">ابدأ من الخانة الأولى بعد 0_B.</div>
+
+          <div class="simple-calculator" id="simpleCalculator">
+            <button class="primary calc-action" id="simpleStartBtn">ابدأ: 10 − الرقم</button>
+            <button class="calc-action" id="simplePlusBtn">A + الرقم</button>
+            <button class="calc-action" id="simpleMinusBtn">A − الرقم</button>
+            <button class="calc-action" id="simpleReverseBtn">الرقم − A</button>
+            <button class="calc-action" id="simpleOpenTenBtn">الصفر +10</button>
+            <button class="calc-action" id="simpleKeepZeroBtn">مرّر الصفر</button>
+
+            <button class="calc-action pair-action" id="simplePairAddBtn">x + y</button>
+            <button class="calc-action pair-action" id="simplePairSubBtn">x − y</button>
+            <button class="calc-action pair-action" id="simplePairReverseBtn">y − x</button>
+            <button class="calc-action pair-action" id="simpleSymBtn">تناظر x = y → 0</button>
+            <button class="calc-action pair-action" id="simpleDecimalPairBtn">0|d → 10−d + carry</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-line">
+        <span>الخانة الحالية: <b id="statCursor">—</b></span>
+        <span>المصفّر: <b id="statLocked">0</b></span>
+        <span>0_E: <b id="statZero">0</b></span>
+      </div>
+
+      <div class="rotation-zone simple-rotation">
+        <button id="rotateBtn" class="rotate-btn" disabled>180° — يفتح بعد تصفير الشريط الأول</button>
+        <div id="winMessage" class="win-message" hidden>0 | 0 | 0 — CLOSED ✓</div>
+      </div>
+    </section>
+
+    <section class="panel cycle-output-panel">
+      <div class="panel-title row-between">
+        <span>مخرجات دورات المفتاح</span>
+        <span class="muted">مراقبة فقط — لا تدخل بالحساب</span>
+      </div>
+      <div class="cycle-output-entry">
+        <input id="cycleOutputInput" type="text" placeholder="مثال: 1/2 أو 2/2 أو 15/15" autocomplete="off" />
+        <button id="cycleOutputBtn">تثبيت المخرج</button>
+      </div>
+      <div id="cycleOutputsList" class="cycle-output-list"><span class="muted">لا مخرجات مثبتة بعد.</span></div>
+    </section>
+
+    <details class="panel backstage">
+      <summary>خلف الكواليس</summary>
+      <p class="muted backstage-note">هذه التفاصيل للحفظ والتدقيق وإعادة التجربة. ليست جزءاً من اللعب اليومي.</p>
+
+      <div class="backstage-grid">
+        <label>Seed
+          <input id="seedInput" type="text" inputmode="numeric" autocomplete="off" />
+        </label>
+        <label>موضع صفر القاعدة
+          <select id="baseSideSelect">
+            <option value="right">المركز الأيمن</option>
+            <option value="left">المركز الأيسر</option>
+          </select>
+        </label>
+        <button id="exportBtn">تصدير التجربة</button>
+        <button id="selfTestBtn">فحص المحرك</button>
+      </div>
+
+      <details class="inner-details">
+        <summary>ذاكرة الحساب الداخلية</summary>
+        <div class="memory-row">
+          <button id="storeAccBtn">حفظ A داخلياً</button>
+          <button id="clearSelectionBtn">إلغاء التحديد</button>
+          <span>عدد المحفوظات: <b id="statTray">0</b></span>
+        </div>
+        <div id="tray" class="tray"></div>
+        <div class="button-grid tray-ops">
+          <button data-tray-op="plus">A + المحفوظ</button>
+          <button data-tray-op="minus">A − المحفوظ</button>
+          <button data-tray-op="reverseMinus">المحفوظ − A</button>
+          <button data-tray-op="pairPlus">محفوظ1 + محفوظ2 → A</button>
+          <button data-tray-op="pairMinus">محفوظ1 − محفوظ2 → A</button>
+          <button data-tray-op="pairSymmetry">تناظر محفوظين → 0</button>
+        </div>
+      </details>
+
+      <details class="inner-details">
+        <summary>إدخال سلسلة أو مرجع سابق</summary>
+        <div class="import-inner">
+          <textarea id="importText" rows="3" placeholder="ألصق أرقام السلسلة."></textarea>
+          <label>رقم خانة 0_B
+            <input id="importBasePos" type="number" min="1" value="5" />
+          </label>
+          <button id="importBtn">تحميل السلسلة</button>
+          <label>مرجع CORE-100
+            <select id="referenceSelect"></select>
+          </label>
+          <button id="loadReferenceBtn">تحميل المرجع</button>
+        </div>
+      </details>
+
+      <details class="inner-details">
+        <summary>سجل التدقيق</summary>
+        <ol id="auditLog" class="audit-log"></ol>
+      </details>
+
+      <div class="hidden-stats" aria-hidden="true">
+        <span id="statN"></span><span id="statBase"></span><span id="statAcc"></span>
+      </div>
+    </details>
+  </main>
+
+  <dialog id="testDialog">
+    <h2>فحص المحرك</h2>
+    <pre id="testOutput"></pre>
+    <button id="closeTestDialog">إغلاق</button>
+  </dialog>
+
+  <script>
+globalThis.MAKKAH_CORE_100 = [
+  {id:'01', sequence:'1994022605', basePos:5, status:'CLOSED'},
+  {id:'02', sequence:'0160049215', basePos:5, status:'CLOSED'},
+  {id:'03', sequence:'2559096057', basePos:5, status:'CLOSED'},
+  {id:'04', sequence:'8765090029', basePos:5, status:'CLOSED'},
+  {id:'05', sequence:'8279071560', basePos:5, status:'CLOSED'},
+  {id:'06', sequence:'5012087047', basePos:5, status:'CLOSED'},
+  {id:'07', sequence:'9666024014', basePos:5, status:'CLOSED'},
+  {id:'08', sequence:'5437031664', basePos:5, status:'CLOSED'},
+  {id:'09', sequence:'0646022760', basePos:5, status:'CLOSED'},
+  {id:'10', sequence:'2431026663', basePos:5, status:'CLOSED'}
+];
+
+</script>
+  <script>
+(function (root) {
+  'use strict';
+  function xmur3(str) {
+    let h = 1779033703 ^ str.length;
+    for (let i = 0; i < str.length; i++) {
+      h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+      h = h << 13 | h >>> 19;
+    }
+    return function () {
+      h = Math.imul(h ^ (h >>> 16), 2246822507);
+      h = Math.imul(h ^ (h >>> 13), 3266489909);
+      return (h ^= h >>> 16) >>> 0;
+    };
+  }
+  function mulberry32(a) {
+    return function () {
+      let t = a += 0x6D2B79F5;
+      t = Math.imul(t ^ t >>> 15, t | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function rngFromSeed(seed) {
+    const seedFn = xmur3(String(seed));
+    return mulberry32(seedFn());
+  }
+  function makeSequence(n, baseIndex, seed) {
+    const rng = rngFromSeed(seed);
+    const digits = Array.from({ length: n }, () => Math.floor(rng() * 10));
+    digits[baseIndex] = 0;
+    return digits;
+  }
+  const api = { xmur3, mulberry32, rngFromSeed, makeSequence };
+  root.MakkahPRNG = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+  <script>
+(function (root) {
+  'use strict';
+
+  function assertInteger(value, label) {
+    if (!Number.isInteger(value)) throw new Error(`${label} يجب أن يبقى عدداً صحيحاً.`);
+  }
+  function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+  class MakkahEngine {
+    constructor(config) { this.load(config); }
+
+    load(config) {
+      const digits = [...config.digits].map(Number);
+      if (!digits.length) throw new Error('السلسلة فارغة.');
+      if (digits.some(d => !Number.isInteger(d) || d < 0 || d > 9)) throw new Error('كل الخانات يجب أن تكون أرقاماً من 0 إلى 9.');
+      const baseIndex = Number(config.baseIndex);
+      if (!Number.isInteger(baseIndex) || baseIndex < 0 || baseIndex >= digits.length) throw new Error('موضع 0_B غير صالح.');
+      if (digits[baseIndex] !== 0) throw new Error('خانة 0_B يجب أن تكون صفراً في السلسلة الخام؛ لن يغيّر المحرك الرقم نيابة عنك.');
+
+      this.raw = digits;
+      this.cells = digits.map((d, i) => ({ raw: d, locked: i === baseIndex, base: i === baseIndex }));
+      this.baseIndex = baseIndex;
+      this.seed = config.seed ?? 'manual';
+      this.source = config.source ?? 'manual';
+      this.phase = 'A';
+      this.orientation = 0;
+      this.acc = 0;
+      this.tray = [];
+      this.nextTokenId = 1;
+      // Observation-only outputs of completed/local key cycles.
+      // They are deliberately isolated from the arithmetic engine and can never be consumed as operands.
+      this.cycleOutputs = [];
+      this.nextCycleOutputId = 1;
+      this.selected = [];
+      this.selectedTokenIds = [];
+      this.firstActionDone = false;
+      this.zeroClosures = 0;
+      this.finished = false;
+      this.log = [];
+      this.logEvent('LOAD', `N=${digits.length}, 0_B=${baseIndex + 1}, source=${this.source}`);
+      return this.snapshot();
+    }
+
+    get n() { return this.raw.length; }
+
+    phaseOrder(phase = this.phase) {
+      if (phase === 'A') {
+        return Array.from({ length: this.n - this.baseIndex - 1 }, (_, k) => this.baseIndex + 1 + k);
+      }
+      return Array.from({ length: this.baseIndex }, (_, k) => this.baseIndex - 1 - k);
+    }
+
+    currentOrder() { return this.phaseOrder(this.phase); }
+
+    cursorPointer() {
+      const order = this.currentOrder();
+      let p = 0;
+      while (p < order.length && this.cells[order[p]].locked) p++;
+      return p;
+    }
+
+    windowIndices() {
+      const order = this.currentOrder();
+      const p = this.cursorPointer();
+      return order.slice(p, p + 3);
+    }
+
+    currentSideComplete() {
+      return this.currentOrder().every(i => this.cells[i].locked);
+    }
+
+    allNonBaseLocked() {
+      return this.cells.every(c => c.base || c.locked);
+    }
+
+    isFinalClosed() {
+      return this.phase === 'B' && this.currentSideComplete() && this.acc === 0 && this.tray.length === 0;
+    }
+
+    logEvent(type, message, meta = {}) {
+      this.log.push({ step: this.log.length + 1, type, message, phase: this.phase, orientation: this.orientation, acc: this.acc, meta: clone(meta) });
+    }
+
+    selectCell(index) {
+      if (this.finished) throw new Error('التجربة مغلقة.');
+      const window = this.windowIndices();
+      if (!window.includes(index)) throw new Error('هذه الخانة خارج نافذة الثلاث خانات المحلية.');
+      if (this.cells[index].locked) throw new Error('هذه الخانة مصفّرة ومقفلة؛ ممنوع الرجوع إليها.');
+      if (this.selected.includes(index)) this.selected = this.selected.filter(i => i !== index);
+      else {
+        if (this.selected.length >= 2) throw new Error('يمكن اختيار خانتين كحد أقصى.');
+        this.selected.push(index);
+      }
+      return this.snapshot();
+    }
+
+    clearSelection() { this.selected = []; this.selectedTokenIds = []; }
+
+    requireSelected(count) {
+      if (this.selected.length !== count) throw new Error(`اختر ${count === 1 ? 'خانة واحدة' : 'خانتين'} من النافذة.`);
+      for (const i of this.selected) {
+        if (!this.windowIndices().includes(i)) throw new Error('التحديد لم يعد ضمن النافذة الحالية.');
+        if (this.cells[i].locked) throw new Error('خانة مقفلة.');
+      }
+      return [...this.selected];
+    }
+
+    lockCell(i) {
+      if (this.cells[i].base) throw new Error('0_B لا يُستهلك كخانة عادية.');
+      this.cells[i].locked = true;
+    }
+
+    setAcc(value) {
+      assertInteger(value, 'A');
+      this.acc = value;
+    }
+
+    operate(op) {
+      if (this.finished) throw new Error('التجربة مغلقة.');
+      if (this.phase === 'A' && !this.firstActionDone && op !== 'baseOpen') throw new Error('أول حركة يجب أن تنطلق من 0_B باستخدام فتح القاعدة مع أول خانة مباشرة.');
+      let indices, x, y, before = this.acc;
+      let directClosure = false;
+
+      if (op === 'baseOpen') {
+        indices = this.requireSelected(1);
+        const i = indices[0];
+        const w = this.windowIndices();
+        if (this.phase !== 'A' || this.firstActionDone) throw new Error('فتح 0_B مسموح فقط كأول عملية في الجهة الأولى.');
+        if (i !== w[0]) throw new Error('فتح 0_B يجب أن يستخدم أول خانة بعد المحور مباشرة.');
+        const d = this.raw[i];
+        this.setAcc(10 - d);
+        this.lockCell(i);
+        this.addToken(1, 'carry', '0_B open');
+        this.firstActionDone = true;
+        this.logEvent('BASE_OPEN', `0_B|${d}: 10-${d}=${this.acc}; carry=1`, { index: i + 1, digit: d, before, after: this.acc });
+      }
+      else if (['accPlus','accMinus','cellMinusAcc','openTen','lockZero'].includes(op)) {
+        indices = this.requireSelected(1);
+        const i = indices[0], d = this.raw[i];
+        if (op === 'accPlus') this.setAcc(this.acc + d);
+        if (op === 'accMinus') this.setAcc(this.acc - d);
+        if (op === 'cellMinusAcc') this.setAcc(d - this.acc);
+        if (op === 'openTen') {
+          if (d !== 0) throw new Error('فتح +10 مسموح فقط على 0_D.');
+          this.setAcc(this.acc + 10);
+        }
+        if (op === 'lockZero') {
+          if (d !== 0) throw new Error('تثبيت الصفر مسموح فقط لخانة رقمها 0.');
+        }
+        this.lockCell(i);
+        this.firstActionDone = true;
+        const labels = {accPlus:`A+${d}`,accMinus:`A-${d}`,cellMinusAcc:`${d}-A`,openTen:'0_D:+10',lockZero:'0_D:keep0'};
+        this.logEvent('CELL_OP', `${labels[op]} => ${this.acc}`, { index: i + 1, digit: d, before, after: this.acc, op });
+      }
+      else if (['pairAdd','pairSubXY','pairSubYX','symmetry','decimalPair'].includes(op)) {
+        indices = this.requireSelected(2).sort((a,b) => this.currentOrder().indexOf(a) - this.currentOrder().indexOf(b));
+        const [i,j] = indices; x = this.raw[i]; y = this.raw[j];
+        if (op !== 'symmetry' && op !== 'decimalPair' && this.acc !== 0) throw new Error('قبل عملية خانتين، احفظ A أو صفّرها؛ النتيجة ستكتب في A.');
+        if (op === 'pairAdd') this.setAcc(x + y);
+        if (op === 'pairSubXY') this.setAcc(x - y);
+        if (op === 'pairSubYX') this.setAcc(y - x);
+        if (op === 'symmetry') {
+          if (x !== y) throw new Error('التناظر المباشر يحتاج قيمتين متساويتين.');
+          directClosure = true;
+        }
+        if (op === 'decimalPair') {
+          if (this.acc !== 0) throw new Error('0_D|d المباشر يحتاج A=0؛ وإلا استخدم +10 ثم أكمل تسلسلياً.');
+          if (x !== 0) throw new Error('أول الخانتين في 0_D|d يجب أن تكون صفراً.');
+          this.setAcc(10 - y);
+          this.addToken(1, 'carry', '0_D|d');
+        }
+        this.lockCell(i); this.lockCell(j);
+        this.firstActionDone = true;
+        const labels = {pairAdd:`${x}+${y}`,pairSubXY:`${x}-${y}`,pairSubYX:`${y}-${x}`,symmetry:`${x}=${y} -> 0,0`,decimalPair:`0_D|${y}:10-${y}; carry=1`};
+        this.logEvent('PAIR_OP', `${labels[op]} => A=${this.acc}`, { indices:[i+1,j+1], values:[x,y], before, after:this.acc, op });
+      } else throw new Error('عملية غير معروفة.');
+
+      if ((before !== 0 && this.acc === 0) || directClosure) {
+        this.zeroClosures += 1;
+        this.logEvent('LOCAL_ZERO', `إغلاق محلي 0_E #${this.zeroClosures}`);
+      }
+      this.clearSelection();
+      this.updateFinished();
+      return this.snapshot();
+    }
+
+
+    recordCycleOutput(label, note = '') {
+      const text = String(label ?? '').trim();
+      if (!text) throw new Error('اكتب مخرج الدورة أولاً.');
+      if (text.length > 80) throw new Error('مخرج الدورة طويل أكثر من اللازم.');
+      const item = {
+        id: this.nextCycleOutputId++,
+        label: text,
+        note: String(note ?? '').trim().slice(0, 160),
+        phase: this.phase,
+        orientation: this.orientation,
+        step: this.log.length + 1
+      };
+      this.cycleOutputs.push(item);
+      this.logEvent('CYCLE_OUTPUT', `تثبيت مخرج دورة للمراقبة فقط: ${text}`, { outputId:item.id, label:text });
+      // IMPORTANT: no acc/cell/tray state is changed here.
+      return this.snapshot();
+    }
+
+    addToken(value, kind = 'output', source = '') {
+      assertInteger(value, 'المحفوظ');
+      if (value === 0) return null;
+      const token = { id: this.nextTokenId++, value, kind, source };
+      this.tray.push(token);
+      return token;
+    }
+
+    storeAccumulator() {
+      if (this.finished) throw new Error('التجربة مغلقة.');
+      if (this.acc === 0) throw new Error('A=0؛ لا يوجد شيء لحفظه.');
+      const value = this.acc;
+      const token = this.addToken(value, 'output', `phase ${this.phase}`);
+      this.setAcc(0);
+      this.logEvent('STORE', `حفظ A=${value} في الوسط`, { tokenId:token.id, value });
+      this.clearSelection();
+      return this.snapshot();
+    }
+
+    selectToken(id) {
+      const token = this.tray.find(t => t.id === Number(id));
+      if (!token) throw new Error('المحفوظ غير موجود.');
+      if (this.selectedTokenIds.includes(token.id)) this.selectedTokenIds = this.selectedTokenIds.filter(x => x !== token.id);
+      else {
+        if (this.selectedTokenIds.length >= 2) throw new Error('يمكن اختيار محفوظين كحد أقصى.');
+        this.selectedTokenIds.push(token.id);
+      }
+      return this.snapshot();
+    }
+
+    selectedTokens(count) {
+      if (this.selectedTokenIds.length !== count) throw new Error(count === 1 ? 'اختر قيمة محفوظة واحدة.' : 'اختر قيمتين محفوظتين.');
+      return this.selectedTokenIds.map(id => {
+        const t = this.tray.find(x => x.id === id);
+        if (!t) throw new Error('قيمة محفوظة غير موجودة.');
+        return t;
+      });
+    }
+
+    removeTokens(tokens) {
+      const ids = new Set(tokens.map(t => t.id));
+      this.tray = this.tray.filter(t => !ids.has(t.id));
+      this.selectedTokenIds = [];
+    }
+
+    trayOperate(op) {
+      const before = this.acc;
+      let directClosure = false;
+      if (['plus','minus','reverseMinus'].includes(op)) {
+        const [token] = this.selectedTokens(1);
+        if (op === 'plus') this.setAcc(this.acc + token.value);
+        else if (op === 'minus') this.setAcc(this.acc - token.value);
+        else this.setAcc(token.value - this.acc);
+        this.removeTokens([token]);
+        this.logEvent('TRAY_OP', `${op} token(${token.value}) => A=${this.acc}`, { token, before, after:this.acc });
+      } else if (['pairPlus','pairMinus','pairSymmetry'].includes(op)) {
+        const [a,b] = this.selectedTokens(2);
+        if (this.acc !== 0) throw new Error('قبل عملية محفوظين، يجب أن تكون A=0 أو تحفظها أولاً.');
+        if (op === 'pairPlus') this.setAcc(a.value + b.value);
+        if (op === 'pairMinus') this.setAcc(a.value - b.value);
+        if (op === 'pairSymmetry') {
+          if (a.value !== b.value) throw new Error('تناظر المحفوظين يحتاج قيمتين متساويتين.');
+          directClosure = true;
+        }
+        this.removeTokens([a,b]);
+        this.logEvent('TRAY_PAIR', `${op}: ${a.value}, ${b.value} => A=${this.acc}`, { tokens:[a,b], before, after:this.acc });
+      } else throw new Error('عملية محفوظ غير معروفة.');
+      if ((before !== 0 && this.acc === 0) || directClosure) {
+        this.zeroClosures += 1;
+        this.logEvent('LOCAL_ZERO', `إغلاق محلي 0_E #${this.zeroClosures}`);
+      }
+      this.updateFinished();
+      return this.snapshot();
+    }
+
+    canRotate() { return this.phase === 'A' && this.currentSideComplete(); }
+
+    rotate180() {
+      if (!this.canRotate()) throw new Error('زر 180° يبقى مقفلاً حتى تصبح كل خانات الشريط الأول أصفاراً مقفلة.');
+      this.phase = 'B';
+      this.orientation = 180;
+      this.selected = [];
+      this.selectedTokenIds = [];
+      this.logEvent('ROTATE_180', 'تم قلب الشريط 180°. الجهة المقابلة أصبحت يمين العمل؛ الأصفار السابقة بقيت مقفلة.');
+      this.updateFinished();
+      return this.snapshot();
+    }
+
+    updateFinished() {
+      if (this.isFinalClosed()) {
+        this.finished = true;
+        this.logEvent('CLOSED', '0 | 0 | 0 — كل الخانات صفر، A=0، ولا محفوظات معلقة.');
+      }
+    }
+
+    snapshot() {
+      return {
+        version:'0.2', seed:this.seed, source:this.source, n:this.n, raw:[...this.raw], baseIndex:this.baseIndex,
+        cells:clone(this.cells), phase:this.phase, orientation:this.orientation, acc:this.acc, tray:clone(this.tray), cycleOutputs:clone(this.cycleOutputs),
+        selected:[...this.selected], selectedTokenIds:[...this.selectedTokenIds], firstActionDone:this.firstActionDone, zeroClosures:this.zeroClosures,
+        windowIndices:this.windowIndices(), cursorPointer:this.cursorPointer(), currentSideComplete:this.currentSideComplete(),
+        canRotate:this.canRotate(), finished:this.finished, log:clone(this.log)
+      };
+    }
+
+    exportRecord() {
+      return {
+        protocol:'Makkah Orbit Lab / Game Protocol v0.2', integerOnly:true, localWindow:3, forwardOnly:true, undo:false, cycleOutputsAreObservationOnly:true,
+        baseRule:'0_B start', rotationGate:'phase A cells all locked', finalClosure:'all non-base locked + A=0 + tray empty',
+        state:this.snapshot()
+      };
+    }
+  }
+
+  const api = { MakkahEngine, assertInteger };
+  root.MakkahEngineCore = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+  <script>
+(function(root){
+  'use strict';
+  function visualOrder(state) {
+    const arr = Array.from({length:state.n},(_,i)=>i);
+    return state.orientation === 180 ? arr.reverse() : arr;
+  }
+  function classFor(state, i) {
+    const c = state.cells[i];
+    const cls=['number-cell'];
+    if (c.base) cls.push('base');
+    else if (c.locked) cls.push('locked');
+    if (state.windowIndices.includes(i) && !c.locked) cls.push('window');
+    if (state.selected.includes(i)) cls.push('selected');
+    return cls.join(' ');
+  }
+  function cellHTML(state,i) {
+    const c=state.cells[i];
+    const value = c.base ? '0ᴮ' : (c.locked ? '0' : c.raw);
+    return `<div class="${classFor(state,i)}" data-index="${i}"><small>${i+1}</small><strong>${value}</strong></div>`;
+  }
+  function renderLine(container,state) {
+    container.innerHTML=`<div class="line-view">${visualOrder(state).map(i=>cellHTML(state,i)).join('')}</div>`;
+  }
+  function renderGrid(container,state) {
+    const order=visualOrder(state);
+    const rows=[];
+    const cols=20;
+    for(let start=0,row=0;start<order.length;start+=cols,row++){
+      const chunk=order.slice(start,start+cols);
+      if(row%2===1) chunk.reverse();
+      rows.push(...chunk);
+    }
+    container.innerHTML=`<div class="grid-view">${rows.map(i=>cellHTML(state,i)).join('')}</div>`;
+  }
+  function decadeBlock(state, endIndex){
+    const start=Math.max(0,endIndex-9);
+    const block=[];
+    for(let i=start;i<=endIndex;i++) block.push(i);
+    return block;
+  }
+  function renderLongitudinal(container,state){
+    const order=visualOrder(state);
+    if(!order.length){
+      container.innerHTML='<div class="long-empty-note">لا توجد خانات قابلة للعرض.</div>';
+      return;
+    }
+    const rows=[];
+    for(const i of order){
+      const pos=i+1;
+      const decade=(pos%10===0);
+      if(decade){
+        const block=decadeBlock(state,i);
+        const ruler=block.map(j=>cellHTML(state,j)).join('');
+        rows.push(`<div class="long-step decade" data-decade="${pos}">
+          <div class="long-decade-zero" aria-hidden="true">0<small>${pos}</small></div>
+          <span class="long-decade-label">${pos}</span>
+          <div class="long-decimal-ruler" aria-label="خانات ${Math.max(1,pos-9)} إلى ${pos}">${ruler}</div>
+          ${cellHTML(state,i)}
+        </div>`);
+      } else {
+        rows.push(`<div class="long-step">${cellHTML(state,i)}</div>`);
+      }
+    }
+    container.innerHTML=`<div class="longitudinal-network"><div class="longitudinal-guide"></div><div class="longitudinal-stream">${rows.join('')}</div></div>`;
+  }
+  function renderSpiral(container,state) {
+    const W=680,H=680,cx=W/2,cy=H/2;
+    const n=state.n;
+    const base=state.baseIndex;
+    const maxR=305;
+    const maxDelta=Math.max(base, n-base-1, 1);
+    const scale=(maxR-15)/Math.sqrt(maxDelta);
+    const textLimit=260;
+    const nodes=[];
+    const pos=[];
+    for(let i=0;i<n;i++){
+      const c=state.cells[i];
+      let x=cx,y=cy;
+      if(i!==base){
+        const delta=i-base, t=Math.abs(delta);
+        let angle=t*0.53 + (delta<0?Math.PI:0) + (state.orientation===180?Math.PI:0);
+        const r=15+scale*Math.sqrt(t);
+        x=cx+r*Math.cos(angle); y=cy+r*Math.sin(angle);
+      }
+      pos[i]=[x,y];
+      const active=state.windowIndices.includes(i) && !c.locked;
+      const selected=state.selected.includes(i);
+      const fill=c.base?'#202020':(c.locked?'#d9d9d9':(active?'#dcebed':'#ffffff'));
+      const stroke=selected?'#315a63':(active?'#7aa1a8':'#cfcfcf');
+      const sw=selected?3:(active?2:1);
+      const rr=c.base?8:(n>900?3.2:n>350?4.2:6);
+      const label=c.base?'0ᴮ':(c.locked?'0':String(c.raw));
+      nodes.push(`<g data-index="${i}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>${(n<=textLimit||active||c.base)?`<text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" font-size="${c.base?9:7}" text-anchor="middle" fill="${c.base?'#fff':'#333'}">${label}</text>`:''}</g>`);
+    }
+    const pathPoints=visualOrder(state).map(i=>`${pos[i][0].toFixed(1)},${pos[i][1].toFixed(1)}`).join(' ');
+    const orbit=`<polyline points="${pathPoints}" fill="none" stroke="#c9c4bb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>`;
+    container.innerHTML=`<div class="spiral-wrap"><svg class="spiral-svg" viewBox="0 0 ${W} ${H}" aria-label="orbital distribution">${orbit}${nodes.join('')}</svg></div>`;
+  }
+  function render(container,state,mode){
+    if(mode==='longitudinal') renderLongitudinal(container,state);
+    else if(mode==='spiral') renderSpiral(container,state);
+    else if(mode==='grid') renderGrid(container,state);
+    else renderLine(container,state);
+  }
+  root.MakkahViews={render,visualOrder};
+})(globalThis);
+
+</script>
+  <script>
+(function(root){
+  'use strict';
+  function run(){
+    const out=[]; let pass=0,fail=0;
+    function test(name,fn){try{fn();out.push(`PASS  ${name}`);pass++;}catch(e){out.push(`FAIL  ${name}: ${e.message}`);fail++;}}
+    function ok(v,m='assertion failed'){if(!v)throw new Error(m);}
+    const E=root.MakkahEngineCore.MakkahEngine;
+    test('PRNG reproducible',()=>{const a=root.MakkahPRNG.makeSequence(20,10,'42');const b=root.MakkahPRNG.makeSequence(20,10,'42');ok(a.join('')===b.join(''));});
+    test('base must be zero',()=>{let threw=false;try{new E({digits:[1,2,3],baseIndex:1});}catch(e){threw=true;}ok(threw);});
+    test('local window exactly 3',()=>{const e=new E({digits:[1,2,0,4,5,6,7],baseIndex:2});ok(e.windowIndices().join(',')==='3,4,5');});
+    test('cannot select outside window',()=>{const e=new E({digits:[1,2,0,4,5,6,7,8],baseIndex:2});let threw=false;try{e.selectCell(7);}catch(_){threw=true;}ok(threw);});
+    test('base open formula and carry',()=>{const e=new E({digits:[1,2,0,9,4],baseIndex:2});e.selectCell(3);e.operate('baseOpen');ok(e.acc===1);ok(e.tray.length===1&&e.tray[0].value===1);ok(e.cells[3].locked);});
+    test('integer negative allowed',()=>{const e=new E({digits:[0,9,5],baseIndex:0});e.selectCell(1);e.operate('baseOpen');e.selectCell(2);e.operate('accMinus');ok(Number.isInteger(e.acc)&&e.acc===-4);});
+    test('locked cell cannot be reused',()=>{const e=new E({digits:[0,9,5],baseIndex:0});e.selectCell(1);e.operate('baseOpen');let threw=false;try{e.selectCell(1);}catch(_){threw=true;}ok(threw);});
+    test('rotation gated until first side locked',()=>{const e=new E({digits:[4,0,9,0],baseIndex:1});ok(!e.canRotate());e.selectCell(2);e.operate('baseOpen');ok(!e.canRotate());e.selectCell(3);e.operate('openTen');ok(e.canRotate());e.rotate180();ok(e.phase==='B'&&e.orientation===180);});
+    test('rotation makes original left side next',()=>{const e=new E({digits:[7,8,0,9],baseIndex:2});e.selectCell(3);e.operate('baseOpen');e.rotate180();ok(e.windowIndices()[0]===1);});
+    test('first move forced from 0_B',()=>{const e=new E({digits:[0,9,5],baseIndex:0});e.selectCell(1);let threw=false;try{e.operate('accMinus');}catch(_){threw=true;}ok(threw);});
+    test('two equal tray carries can cancel',()=>{const e=new E({digits:[0,9],baseIndex:0});e.addToken(1,'carry','testA');e.addToken(1,'carry','testB');e.selectToken(e.tray[0].id);e.selectToken(e.tray[1].id);e.trayOperate('pairSymmetry');ok(e.tray.length===0&&e.acc===0);});
+    test('no fractions from core operations',()=>{const e=new E({digits:[0,3,4],baseIndex:0});e.selectCell(1);e.operate('baseOpen');e.selectCell(2);e.operate('accMinus');ok(Number.isInteger(e.acc));});
+    test('cycle output cannot feed the solver',()=>{const e=new E({digits:[0,9,5],baseIndex:0});e.selectCell(1);e.operate('baseOpen');const a=e.acc, tray=JSON.stringify(e.tray), cells=JSON.stringify(e.cells);e.recordCycleOutput('1/2');ok(e.cycleOutputs[0].label==='1/2');ok(e.acc===a);ok(JSON.stringify(e.tray)===tray);ok(JSON.stringify(e.cells)===cells);});
+    test('longitudinal keeps every source digit',()=>{const d=[1,2,3,4,5,6,7,8,9,4,1,2,3,4,5,6,7,8,9,5];const copy=[...d];const e=new E({digits:d,baseIndex:0});ok(e.raw.length===20&&e.raw[9]===4&&e.raw[19]===5&&JSON.stringify(e.raw)===JSON.stringify(copy));});
+    out.push('');out.push(`TOTAL: ${pass} passed, ${fail} failed`);
+    return {pass,fail,text:out.join('\n')};
+  }
+  root.MakkahSelfTest={run};
+})(globalThis);
+
+</script>
+  <script>
+(function(){
+  'use strict';
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const {MakkahEngine}=globalThis.MakkahEngineCore;
+  const sizeSelect=$('#sizeSelect'), seedInput=$('#seedInput'), baseSideSelect=$('#baseSideSelect'), viewSelect=$('#viewSelect');
+  const fullView=$('#fullView');
+  let engine=null;
+  let calcMinimized=false;
+
+  const ladder=[];
+  for(let n=10;n<=100;n+=10) ladder.push(n);
+  for(let n=200;n<=1000;n+=100) ladder.push(n);
+  for(let n=2000;n<=10000;n+=1000) ladder.push(n);
+  const special=[160,503,20000];
+  const allSizes=[...ladder,...special].sort((a,b)=>a-b);
+  sizeSelect.innerHTML=allSizes.map(n=>`<option value="${n}">${n}${n===160?' — تجربة 160':n===503?' — مركز فردي':n===20000?' — ثقيل':''}</option>`).join('');
+  sizeSelect.value='160';
+  viewSelect.value='longitudinal';
+
+  const refs=globalThis.MAKKAH_CORE_100||[];
+  $('#referenceSelect').innerHTML=refs.map(r=>`<option value="${r.id}">CORE-${r.id}: ${r.sequence}</option>`).join('');
+
+  function seedNow(){ return String(Date.now()); }
+  seedInput.value=seedNow();
+
+  function baseIndexFor(n,side){
+    if(n%2===1) return Math.floor(n/2);
+    return side==='left' ? n/2-1 : n/2;
+  }
+
+  function autoSelectFirst(){
+    if(!engine) return;
+    const s=engine.snapshot();
+    if(s.finished || s.selected.length) return;
+    const i=s.windowIndices[0];
+    if(i!=null) {
+      try { engine.selectCell(i); } catch(_) {}
+    }
+  }
+
+
+  function makeRandom(reuseSeed=false){
+    const n=Number(sizeSelect.value);
+    if(!Number.isInteger(n)||n<2||n>20000) return showError('الحجم يجب أن يكون بين 2 و20000.');
+    if(!reuseSeed) seedInput.value=seedNow();
+    const seed=seedInput.value.trim()||seedNow();
+    const baseIndex=baseIndexFor(n,baseSideSelect.value);
+    const digits=globalThis.MakkahPRNG.makeSequence(n,baseIndex,seed);
+    engine=new MakkahEngine({digits,baseIndex,seed,source:'random'});
+    engine.clearSelection();
+    render();
+  }
+
+  function parseDigits(text){ return String(text).replace(/\D/g,'').split('').filter(Boolean).map(Number); }
+
+  function loadManual(sequence,basePos,source='manual'){
+    try{
+      const digits=parseDigits(sequence);
+      if(!digits.length) throw new Error('لم أجد أرقاماً في السلسلة.');
+      const baseIndex=Number(basePos)-1;
+      engine=new MakkahEngine({digits,baseIndex,seed:'manual',source});
+      if(allSizes.includes(digits.length)) sizeSelect.value=String(digits.length);
+      engine.clearSelection();
+      render();
+    }catch(e){showError(e.message);}
+  }
+
+  function selectedValues(s){
+    const order=engine.currentOrder();
+    return s.selected
+      .slice()
+      .sort((a,b)=>order.indexOf(a)-order.indexOf(b))
+      .map(i=>({index:i,value:s.cells[i].raw}));
+  }
+
+  function setVisible(el,visible){ el.hidden=!visible; }
+
+  function renderCalculator(s){
+    const sel=selectedValues(s);
+    const firstMove=s.phase==='A' && !s.firstActionDone;
+    const start=$('#simpleStartBtn'), plus=$('#simplePlusBtn'), minus=$('#simpleMinusBtn'), reverse=$('#simpleReverseBtn');
+    const openTen=$('#simpleOpenTenBtn'), keepZero=$('#simpleKeepZeroBtn');
+    const pAdd=$('#simplePairAddBtn'), pSub=$('#simplePairSubBtn'), pRev=$('#simplePairReverseBtn'), sym=$('#simpleSymBtn'), decPair=$('#simpleDecimalPairBtn');
+    const buttons=[start,plus,minus,reverse,openTen,keepZero,pAdd,pSub,pRev,sym,decPair];
+    buttons.forEach(b=>{b.hidden=true;b.disabled=false;});
+
+    if(s.finished){
+      $('#selectionFormula').textContent='السلسلة مغلقة بالكامل.';
+      $('#playStatus').textContent='CLOSED';
+      return;
+    }
+
+    if(!sel.length){
+      $('#selectionFormula').textContent='اختر خانة واحدة أو خانتين من الثلاث خانات المتاحة.';
+      $('#playStatus').textContent='بانتظار اختيار';
+      return;
+    }
+
+    if(firstMove){
+      const w=s.windowIndices;
+      const ok=sel.length===1 && sel[0].index===w[0];
+      if(ok){
+        const d=sel[0].value;
+        start.textContent=`ابدأ: 10 − ${d}`;
+        setVisible(start,true);
+        $('#selectionFormula').textContent=`0_B | ${d}  →  10 − ${d}`;
+        $('#playStatus').textContent='بداية الدورة';
+      } else {
+        $('#selectionFormula').textContent='أول حركة حصراً على الخانة الأولى بعد 0_B.';
+        $('#playStatus').textContent='اختر الخانة 1';
+      }
+      return;
+    }
+
+    if(sel.length===1){
+      const d=sel[0].value;
+      plus.textContent=`A + ${d}`;
+      minus.textContent=`A − ${d}`;
+      reverse.textContent=`${d} − A`;
+      setVisible(plus,true); setVisible(minus,true); setVisible(reverse,true);
+      if(d===0){ setVisible(openTen,true); setVisible(keepZero,true); }
+      $('#selectionFormula').textContent=`A = ${s.acc}   |   الخانة #${sel[0].index+1} = ${d}`;
+      $('#playStatus').textContent='عملية بخانة واحدة';
+      return;
+    }
+
+    if(sel.length===2){
+      const [a,b]=sel;
+      pAdd.textContent=`${a.value} + ${b.value}`;
+      pSub.textContent=`${a.value} − ${b.value}`;
+      pRev.textContent=`${b.value} − ${a.value}`;
+      const pairAllowed=s.acc===0;
+      [pAdd,pSub,pRev].forEach(x=>{setVisible(x,true);x.disabled=!pairAllowed;});
+      setVisible(sym,true); sym.disabled=!(pairAllowed && a.value===b.value);
+      setVisible(decPair,true); decPair.disabled=!(pairAllowed && a.value===0);
+      $('#selectionFormula').textContent=pairAllowed
+        ? `الخانتان #${a.index+1} و #${b.index+1} — النتيجة تذهب إلى A`
+        : `A = ${s.acc}. لحساب خانتين معاً يجب أن تكون A = 0 أو تحفظها داخلياً.`;
+      $('#playStatus').textContent='عملية محلية بخانتين';
+    }
+  }
+
+  function render(){
+    if(!engine) return;
+    const s=engine.snapshot();
+    $('#phaseBadge').textContent=s.finished?'CLOSED':(s.phase==='A'?'الشريط الأول':'بعد 180°');
+    $('#orientationLabel').textContent=`${s.orientation}°`;
+    $('#miniSize').textContent=s.n;
+    $('#miniBase').textContent=s.baseIndex+1;
+    $('#statN').textContent=s.n;
+    $('#statBase').textContent=s.baseIndex+1;
+    const order=engine.currentOrder(), p=engine.cursorPointer();
+    $('#statCursor').textContent=p<order.length?order[p]+1:'نهاية';
+    $('#statLocked').textContent=s.cells.filter(c=>c.locked&&!c.base).length;
+    $('#statAcc').textContent=s.acc;
+    $('#statTray').textContent=s.tray.length;
+    $('#statZero').textContent=s.zeroClosures;
+    $('#accValue').textContent=s.acc;
+    $('#calculatorBox').classList.toggle('active', s.selected.length>0 || s.finished);
+    const playPanel=document.querySelector('.play-panel');
+    playPanel.classList.toggle('minimized',calcMinimized);
+    const calcToggle=$('#calcToggleBtn');
+    calcToggle.textContent=calcMinimized?'▴ فتح الحاسبة':'▾ تصغير';
+    calcToggle.setAttribute('aria-expanded',calcMinimized?'false':'true');
+    $('#calculatorPrompt').textContent = s.phase==='A' && !s.firstActionDone
+      ? 'اضغط الخانة الأولى المضيئة بعد 0_B لبدء 10 − الرقم.'
+      : 'اضغط خانة رقمية من نافذة الثلاث خانات لتشغيل الحاسبة.';
+    globalThis.MakkahViews.render(fullView,s,viewSelect.value);
+
+    const win=s.windowIndices;
+    $$('.cell-slot').forEach((btn,k)=>{
+      const i=win[k], strong=btn.querySelector('strong'), em=btn.querySelector('em');
+      btn.classList.remove('selected','locked');
+      if(i==null){ btn.disabled=true; strong.textContent='—'; em.textContent='—'; btn.dataset.index=''; return; }
+      const c=s.cells[i];
+      btn.disabled=c.locked||s.finished;
+      strong.textContent=c.locked?'0':c.raw;
+      em.textContent=`#${i+1}`;
+      btn.dataset.index=String(i);
+      if(s.selected.includes(i)) btn.classList.add('selected');
+      if(c.locked) btn.classList.add('locked');
+    });
+
+    renderCalculator(s);
+
+    $('#tray').innerHTML=s.tray.length?s.tray.map(t=>`<button class="tray-token ${s.selectedTokenIds.includes(t.id)?'selected':''}" data-token-id="${t.id}" title="${escapeHtml(t.kind)}: ${escapeHtml(t.source)}">${t.value}</button>`).join(''):'<span class="muted">لا محفوظات</span>';
+    $('#cycleOutputsList').innerHTML=s.cycleOutputs.length
+      ? s.cycleOutputs.map(o=>`<span class="cycle-output-chip" title="phase ${o.phase} · ${o.orientation}°">${escapeHtml(o.label)}</span>`).join('')
+      : '<span class="muted">لا مخرجات مثبتة بعد.</span>';
+
+    const rb=$('#rotateBtn');
+    rb.disabled=!s.canRotate;
+    rb.classList.toggle('ready',s.canRotate);
+    rb.textContent=s.phase==='A'?(s.canRotate?'↻ 180° — الشريط الأول مصفّر، اقلب الآن':'180° — يفتح بعد تصفير الشريط الأول'):'تم الدوران 180°';
+    $('#winMessage').hidden=!s.finished;
+    $('#auditLog').innerHTML=s.log.slice().reverse().map(e=>`<li><strong>${e.step}.</strong> ${escapeHtml(e.message)} <code>[A=${e.acc}]</code></li>`).join('');
+    $('#storeAccBtn').disabled=s.finished||s.acc===0;
+  }
+
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function showError(msg){ alert(msg); }
+  function safe(fn){ try{fn(); render();}catch(e){showError(e.message);} }
+
+  $('#calcToggleBtn').addEventListener('click',()=>{
+    calcMinimized=!calcMinimized;
+    render();
+  });
+
+  $$('.cell-slot').forEach(btn=>btn.addEventListener('click',()=>safe(()=>engine.selectCell(Number(btn.dataset.index)))));
+  fullView.addEventListener('click',e=>{
+    const target=e.target.closest('[data-index]'); if(!target||!engine) return;
+    safe(()=>engine.selectCell(Number(target.dataset.index)));
+  });
+
+  $('#simpleStartBtn').addEventListener('click',()=>safe(()=>engine.operate('baseOpen')));
+  $('#simplePlusBtn').addEventListener('click',()=>safe(()=>engine.operate('accPlus')));
+  $('#simpleMinusBtn').addEventListener('click',()=>safe(()=>engine.operate('accMinus')));
+  $('#simpleReverseBtn').addEventListener('click',()=>safe(()=>engine.operate('cellMinusAcc')));
+  $('#simpleOpenTenBtn').addEventListener('click',()=>safe(()=>engine.operate('openTen')));
+  $('#simpleKeepZeroBtn').addEventListener('click',()=>safe(()=>engine.operate('lockZero')));
+  $('#simplePairAddBtn').addEventListener('click',()=>safe(()=>engine.operate('pairAdd')));
+  $('#simplePairSubBtn').addEventListener('click',()=>safe(()=>engine.operate('pairSubXY')));
+  $('#simplePairReverseBtn').addEventListener('click',()=>safe(()=>engine.operate('pairSubYX')));
+  $('#simpleSymBtn').addEventListener('click',()=>safe(()=>engine.operate('symmetry')));
+  $('#simpleDecimalPairBtn').addEventListener('click',()=>safe(()=>engine.operate('decimalPair')));
+
+  $('#storeAccBtn').addEventListener('click',()=>safe(()=>engine.storeAccumulator()));
+  $('#clearSelectionBtn').addEventListener('click',()=>{engine.clearSelection();render();});
+  $('#tray').addEventListener('click',e=>{const b=e.target.closest('[data-token-id]');if(b)safe(()=>engine.selectToken(Number(b.dataset.tokenId)));});
+  $$('[data-tray-op]').forEach(btn=>btn.addEventListener('click',()=>safe(()=>engine.trayOperate(btn.dataset.trayOp))));
+
+  $('#rotateBtn').addEventListener('click',()=>safe(()=>{engine.rotate180(); engine.clearSelection();}));
+  $('#generateBtn').addEventListener('click',()=>makeRandom(false));
+  $('#restartBtn').addEventListener('click',()=>makeRandom(true));
+  viewSelect.addEventListener('change',()=>makeRandom(false));
+  $('#importBtn').addEventListener('click',()=>loadManual($('#importText').value,$('#importBasePos').value,'manual-import'));
+  $('#loadReferenceBtn').addEventListener('click',()=>{const r=refs.find(x=>x.id===$('#referenceSelect').value);if(r)loadManual(r.sequence,r.basePos,`CORE-${r.id}`);});
+
+  $('#cycleOutputBtn').addEventListener('click',()=>safe(()=>{
+    const input=$('#cycleOutputInput');
+    engine.recordCycleOutput(input.value);
+    input.value='';
+  }));
+  $('#cycleOutputInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#cycleOutputBtn').click();}});
+
+  $('#exportBtn').addEventListener('click',()=>{
+    if(!engine)return;
+    const rec=engine.exportRecord();
+    const json=JSON.stringify(rec,null,2);
+    const txt=[
+      'MAKKAH ORBIT LAB v0.2.1 UI / GAME PROTOCOL v0.2',
+      `seed=${rec.state.seed}`,
+      `N=${rec.state.n}`,
+      `0_B=${rec.state.baseIndex+1}`,
+      `phase=${rec.state.phase}`,
+      `orientation=${rec.state.orientation}`,
+      `A=${rec.state.acc}`,
+      `tray=${rec.state.tray.map(t=>t.value).join(',')||'EMPTY'}`,
+      `cycleOutputs=${rec.state.cycleOutputs.map(o=>o.label).join(',')||'EMPTY'}`,
+      `finished=${rec.state.finished}`,
+      '', 'RAW:', rec.state.raw.join(''), '', 'AUDIT:',
+      ...rec.state.log.map(e=>`${e.step}\t${e.type}\t${e.message}\tA=${e.acc}`)
+    ].join('\n');
+    download(`makkah-run-${rec.state.n}-${rec.state.seed}.json`,json,'application/json');
+    setTimeout(()=>download(`makkah-run-${rec.state.n}-${rec.state.seed}.txt`,txt,'text/plain'),200);
+  });
+  function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+
+  $('#selfTestBtn').addEventListener('click',()=>{
+    const res=globalThis.MakkahSelfTest.run();
+    $('#testOutput').textContent=res.text;
+    $('#testDialog').showModal();
+  });
+  $('#closeTestDialog').addEventListener('click',()=>$('#testDialog').close());
+
+  makeRandom(true);
+})();
+
+</script>
+</body>
+</html>

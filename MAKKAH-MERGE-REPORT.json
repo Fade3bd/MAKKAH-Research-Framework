@@ -1,0 +1,390 @@
+{
+  "scope": "November 24 research and engine packages through TRACE 08, publication correspondence attachments dated Nov 25; no engine 09",
+  "files": [
+    {
+      "path": "originals/MAKKAH-FUSION-05-20261124.zip",
+      "bytes": 53088772,
+      "sha256": "d68951ffff65e51b6cbc5eb43104fffd2fd264afb66a192738c7516d1fa17f0a",
+      "source": "current_conversation",
+      "archive_members": 14,
+      "expanded_bytes": 240106976,
+      "archive_read_crc": "PASS"
+    },
+    {
+      "path": "originals/MAKKAH-REFORMATION-06.zip",
+      "bytes": 33596,
+      "sha256": "acf28459a1ff7e98b95baf11faa74391aaaf4053bf6f330a481856f613610196",
+      "source": "current_conversation",
+      "archive_members": 8,
+      "expanded_bytes": 323494,
+      "archive_read_crc": "PASS"
+    },
+    {
+      "path": "originals/MAKKAH-REFORMATION-07.zip",
+      "bytes": 47742,
+      "sha256": "10da0dbe19e8d23fdeb9c09812a6cdb2e73093df3761d658155976b85afbdfb4",
+      "source": "current_conversation",
+      "archive_members": 7,
+      "expanded_bytes": 513479,
+      "archive_read_crc": "PASS"
+    },
+    {
+      "path": "originals/MAKKAH-SYMMETRY-04-20261124.zip",
+      "bytes": 978003,
+      "sha256": "d7085ce654672e433631525999b61693adda682792d16d8669e594e10263792e",
+      "source": "current_conversation",
+      "archive_members": 16,
+      "expanded_bytes": 25477445,
+      "archive_read_crc": "PASS"
+    },
+    {
+      "path": "originals/MAKKAH-TRACE-08-1.zip",
+      "bytes": 301122,
+      "sha256": "040028e48e71739fd24a2bb146231c6f6b6565f2ebdb249b6da933e6bf45a6d2",
+      "source": "current_conversation",
+      "archive_members": 9,
+      "expanded_bytes": 7008040,
+      "archive_read_crc": "PASS"
+    },
+    {
+      "path": "originals/MAKKAH-UNIFY-01-20261124.zip",
+      "bytes": 1356085,
+      "sha256": "a8df5211cb8ca1cae53d60935f5e763bbef043819af9d8c5d64a9bef514f8b75",
+      "source": "current_conversation",
+      "archive_members": 1170,
+      "expanded_bytes": 5493494,
+      "archive_read_crc": "PASS"
+    },
+    {
+      "path": "originals/MAKKAH-BRIDGE-01-20261124.zip",
+      "bytes": 204063,
+      "sha256": "8659ed61509995849023f0b0556310b0e85ffdeeec40938c219de664d8e745f5",
+      "source": "recovered_library",
+      "archive_members": 30,
+      "expanded_bytes": 2131810,
+      "archive_read_crc": "PASS"
+    },
+    {
+      "path": "originals/MAKKAH-COMPLEX-03-20261124.zip",
+      "bytes": 27620167,
+      "sha256": "ccf0b6cdbec601904159be899de94132a33cf375fe197502e55f86060a707618",
+      "source": "recovered_library",
+      "archive_members": 19,
+      "expanded_bytes": 116140916,
+      "archive_read_crc": "PASS"
+    },
+    {
+      "path": "originals/MAKKAH-N103-RETEST-20261124.zip",
+      "bytes": 53941,
+      "sha256": "00903290f48a036bcf03e526e30ce3e0fb2bda871af0d62d7662a94c44a5ae3c",
+      "source": "recovered_library",
+      "archive_members": 37,
+      "expanded_bytes": 184736,
+      "archive_read_crc": "PASS"
+    },
+    {
+      "path": "originals/MAKKAH-ROUND-01-20261124.zip",
+      "bytes": 795831,
+      "sha256": "f9b2c61ea33ad9f548242da1bb1438f3825f6b22bc7aedfa9f790c36f8999497",
+      "source": "recovered_library",
+      "archive_members": 43,
+      "expanded_bytes": 9116055,
+      "archive_read_crc": "PASS"
+    },
+    {
+      "path": "logs/MAKKAH-ROUND-02-LOGS-UP-TO-10M.zip",
+      "bytes": 243733205,
+      "sha256": "b8f0866ddf0b7814ae27f53d09e781f70a6cd0dbe5bb5acec972978efec56089",
+      "source": "recovered_library",
+      "archive_members": 7,
+      "expanded_bytes": 243732247,
+      "archive_read_crc": "PASS"
+    },
+    {
+      "path": "originals/MAKKAH-ROUND-02-REPRODUCIBILITY.zip",
+      "bytes": 29379917,
+      "sha256": "f22c4a8317239cd1a2a4795307588212b295278bba67716f8b66c8c3a620fa2a",
+      "source": "recovered_library",
+      "archive_members": 58,
+      "expanded_bytes": 94543999,
+      "archive_read_crc": "PASS"
+    },
+    {
+      "path": "originals/MAKKAH-UNIFY-02-20261124.zip",
+      "bytes": 3306742,
+      "sha256": "fa3fb3a126a26d1b8290ab285600500c13527796a3a0014b364913ed8a89ffcc",
+      "source": "recovered_library",
+      "archive_members": 14,
+      "expanded_bytes": 25181130,
+      "archive_read_crc": "PASS"
+    },
+    {
+      "path": "originals/MAKKAH_RESEARCH_RECOVERY_RESPONSIVE_DEV_2026-11-24.zip",
+      "bytes": 3358936,
+      "sha256": "332813e7f240d41f056175a8678df9c6391c7dd9ff6d5b6591300b3ae81f688e",
+      "source": "recovered_library",
+      "archive_members": 10,
+      "expanded_bytes": 4682936,
+      "archive_read_crc": "PASS"
+    },
+    {
+      "path": "publication/01-MAKKAH-Research-Brief.pdf",
+      "bytes": 74757,
+      "sha256": "020a49372113c587a58608b22cd4db267b50222b373216cbc08ec525e515495d",
+      "source": "recovered_library"
+    },
+    {
+      "path": "publication/02-MAKKAH-Human-AI-Collaboration.pdf",
+      "bytes": 72753,
+      "sha256": "e82eb1afca6958b76002abe42802aac74820c65427fa501ef38e804d0860c666",
+      "source": "recovered_library"
+    },
+    {
+      "path": "development/MAKKAH-PDF-REPORT-TEST.pdf",
+      "bytes": 206768,
+      "sha256": "4b913599a1d27b91b7b371143d5851e83671edb47796443f82fcb07cac024a0d",
+      "source": "recovered_library"
+    },
+    {
+      "path": "development/MAKKAH-v0.3.0-TEST-RESULTS.json",
+      "bytes": 1872,
+      "sha256": "1d0deeeff527b9ce890ccdfc5391037273e14c45850b976aeae6f0ba8f4eb68f",
+      "source": "recovered_library"
+    },
+    {
+      "path": "development/Makkah-Orbit-Lab-v0.3.0-Research-DEV.html",
+      "bytes": 83004,
+      "sha256": "1c1b4ba7fd4902345d9940fc56e2e4b7a99c0171b59f82c1ad30027e3857c0f8",
+      "source": "recovered_library"
+    },
+    {
+      "path": "logs/RANDOM-30000000.replay.jsonl.zst",
+      "bytes": 318250704,
+      "sha256": "bfa0b4479c4c72138043fabd72edf75dabd9a6b59ea8a87c2116cc1a4d2fdc7c",
+      "source": "recovered_library"
+    },
+    {
+      "path": "standalone/fusion.cpp",
+      "bytes": 4014,
+      "sha256": "3b8b8be50a0407129901860f19ad935877522522d44ea475c31171f6e2a70dd8",
+      "source": "current_conversation"
+    },
+    {
+      "path": "standalone/certificate.json",
+      "bytes": 10042,
+      "sha256": "172281aebfa6a9939534f58f5326f92fe7f063c2f671ca2310e0b92521752b79",
+      "source": "current_conversation"
+    },
+    {
+      "path": "standalone/mode-results.csv",
+      "bytes": 82391,
+      "sha256": "3d648678cc997f5128889b78140ecc63fa250527ea058d691128935933834da8",
+      "source": "current_conversation"
+    },
+    {
+      "path": "standalone/MAKKAH-UNIFY-01-LOG10.csv",
+      "bytes": 1090,
+      "sha256": "72da95da2d9aa717d84b22789f81ea9026d9fae78dfb95ac03aa760e210b04aa",
+      "source": "current_conversation"
+    }
+  ],
+  "manifest_checks": [
+    {
+      "archive": "MAKKAH-FUSION-05-20261124.zip",
+      "manifest": "SHA256SUMS.txt",
+      "match": 13,
+      "cross_archive_match": 0,
+      "missing": 0,
+      "mismatch": 0,
+      "unparsed": 0,
+      "issues": []
+    },
+    {
+      "archive": "MAKKAH-REFORMATION-06.zip",
+      "manifest": "SHA256SUMS.txt",
+      "match": 7,
+      "cross_archive_match": 0,
+      "missing": 0,
+      "mismatch": 0,
+      "unparsed": 0,
+      "issues": []
+    },
+    {
+      "archive": "MAKKAH-REFORMATION-07.zip",
+      "manifest": "SHA256SUMS.txt",
+      "match": 6,
+      "cross_archive_match": 0,
+      "missing": 0,
+      "mismatch": 0,
+      "unparsed": 0,
+      "issues": []
+    },
+    {
+      "archive": "MAKKAH-SYMMETRY-04-20261124.zip",
+      "manifest": "MAKKAH-SYMMETRY-04/SHA256SUMS.txt",
+      "match": 15,
+      "cross_archive_match": 0,
+      "missing": 0,
+      "mismatch": 0,
+      "unparsed": 0,
+      "issues": []
+    },
+    {
+      "archive": "MAKKAH-TRACE-08-1.zip",
+      "manifest": "MAKKAH-TRACE-08/SHA256SUMS.txt",
+      "match": 8,
+      "cross_archive_match": 0,
+      "missing": 0,
+      "mismatch": 0,
+      "unparsed": 0,
+      "issues": []
+    },
+    {
+      "archive": "MAKKAH-UNIFY-01-20261124.zip",
+      "manifest": "MAKKAH-UNIFY-01/SHA256SUMS.txt",
+      "match": 1169,
+      "cross_archive_match": 0,
+      "missing": 0,
+      "mismatch": 0,
+      "unparsed": 0,
+      "issues": []
+    },
+    {
+      "archive": "MAKKAH-BRIDGE-01-20261124.zip",
+      "manifest": "MAKKAH-BRIDGE-01/SHA256SUMS.txt",
+      "match": 27,
+      "cross_archive_match": 0,
+      "missing": 0,
+      "mismatch": 0,
+      "unparsed": 0,
+      "issues": []
+    },
+    {
+      "archive": "MAKKAH-COMPLEX-03-20261124.zip",
+      "manifest": "SHA256SUMS.txt",
+      "match": 13,
+      "cross_archive_match": 0,
+      "missing": 0,
+      "mismatch": 0,
+      "unparsed": 0,
+      "issues": []
+    },
+    {
+      "archive": "MAKKAH-N103-RETEST-20261124.zip",
+      "manifest": "N103-RETEST/SHA256SUMS.txt",
+      "match": 36,
+      "cross_archive_match": 0,
+      "missing": 0,
+      "mismatch": 0,
+      "unparsed": 0,
+      "issues": []
+    },
+    {
+      "archive": "MAKKAH-ROUND-01-20261124.zip",
+      "manifest": "SHA256SUMS.txt",
+      "match": 42,
+      "cross_archive_match": 0,
+      "missing": 0,
+      "mismatch": 0,
+      "unparsed": 0,
+      "issues": []
+    },
+    {
+      "archive": "MAKKAH-ROUND-02-LOGS-UP-TO-10M.zip",
+      "manifest": "SHA256SUMS.txt",
+      "match": 6,
+      "cross_archive_match": 58,
+      "missing": 0,
+      "mismatch": 0,
+      "unparsed": 0,
+      "issues": []
+    },
+    {
+      "archive": "MAKKAH-ROUND-02-REPRODUCIBILITY.zip",
+      "manifest": "SHA256SUMS.txt",
+      "match": 57,
+      "cross_archive_match": 7,
+      "missing": 0,
+      "mismatch": 0,
+      "unparsed": 0,
+      "issues": []
+    },
+    {
+      "archive": "MAKKAH-UNIFY-02-20261124.zip",
+      "manifest": "MAKKAH-UNIFY-02/SHA256SUMS.txt",
+      "match": 13,
+      "cross_archive_match": 0,
+      "missing": 0,
+      "mismatch": 0,
+      "unparsed": 0,
+      "issues": []
+    },
+    {
+      "archive": "MAKKAH_RESEARCH_RECOVERY_RESPONSIVE_DEV_2026-11-24.zip",
+      "manifest": "SHA256SUMS.txt",
+      "match": 9,
+      "cross_archive_match": 0,
+      "missing": 0,
+      "mismatch": 0,
+      "unparsed": 0,
+      "issues": []
+    }
+  ],
+  "cross_checks": [
+    {
+      "a": "standalone/fusion.cpp",
+      "b": "MAKKAH-FUSION-05-20261124.zip/fusion.cpp",
+      "match": true,
+      "sha256_a": "3b8b8be50a0407129901860f19ad935877522522d44ea475c31171f6e2a70dd8",
+      "sha256_b": "3b8b8be50a0407129901860f19ad935877522522d44ea475c31171f6e2a70dd8"
+    },
+    {
+      "a": "standalone/certificate.json",
+      "b": "MAKKAH-FUSION-05-20261124.zip/certificate.json",
+      "match": true,
+      "sha256_a": "172281aebfa6a9939534f58f5326f92fe7f063c2f671ca2310e0b92521752b79",
+      "sha256_b": "172281aebfa6a9939534f58f5326f92fe7f063c2f671ca2310e0b92521752b79"
+    },
+    {
+      "a": "standalone/mode-results.csv",
+      "b": "MAKKAH-COMPLEX-03-20261124.zip/mode-results.csv",
+      "match": true,
+      "sha256_a": "3d648678cc997f5128889b78140ecc63fa250527ea058d691128935933834da8",
+      "sha256_b": "3d648678cc997f5128889b78140ecc63fa250527ea058d691128935933834da8"
+    },
+    {
+      "a": "MAKKAH-REFORMATION-06.zip/blocks.csv",
+      "b": "MAKKAH-REFORMATION-07.zip/source-blocks.csv",
+      "match": true,
+      "sha256_a": "86483bd9225d911250500957035e11005dc3ba3361a4f1877d5be98d6df82109",
+      "sha256_b": "86483bd9225d911250500957035e11005dc3ba3361a4f1877d5be98d6df82109"
+    },
+    {
+      "a": "MAKKAH-REFORMATION-06.zip/blocks.csv",
+      "b": "MAKKAH-TRACE-08-1.zip/MAKKAH-TRACE-08/source-blocks.csv",
+      "match": true,
+      "sha256_a": "86483bd9225d911250500957035e11005dc3ba3361a4f1877d5be98d6df82109",
+      "sha256_b": "86483bd9225d911250500957035e11005dc3ba3361a4f1877d5be98d6df82109"
+    },
+    {
+      "a": "MAKKAH-ROUND-02-REPRODUCIBILITY.zip/extension30/RANDOM-30000000.digits.txt",
+      "b": "MAKKAH-FUSION-05-20261124.zip/RANDOM-30000000.digits.txt",
+      "match": true,
+      "sha256_a": "b2fcb4e362c3d6b054b0e3d1617e77df14be7c07295ce279b44cfd6f0f161149",
+      "sha256_b": "b2fcb4e362c3d6b054b0e3d1617e77df14be7c07295ce279b44cfd6f0f161149"
+    },
+    {
+      "a": "MAKKAH-ROUND-02-REPRODUCIBILITY.zip/extension30/RANDOM-30000000.plan.txt",
+      "b": "MAKKAH-FUSION-05-20261124.zip/RANDOM-30000000.plan.txt",
+      "match": true,
+      "sha256_a": "a55179c7e7cff8d692fd797e25c736feaaec931be03ecabbfcf86e0ffd4eaa54",
+      "sha256_b": "a55179c7e7cff8d692fd797e25c736feaaec931be03ecabbfcf86e0ffd4eaa54"
+    }
+  ],
+  "limitations": [
+    "Archive integrity and SHA-256 checks only, no fresh engine re-execution or independent scientific validation.",
+    "Raw JSONL event replay not decompressed or recomputed.",
+    "Older exact Teil II v2.1 and Orbit Lab v0.2.5 and historical inputs not recovered in this bundle; see recovery package README.",
+    "Preserved independent naming: ROUND 01, BRIDGE 01 and UNIFY 01 are distinct archives; UNIFY 02 and ROUND 02 distinct."
+  ]
+}
